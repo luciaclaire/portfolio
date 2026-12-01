@@ -878,10 +878,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- 9i. WELCOME / THANK-YOU PAGE (people land here after signing up) ---------- */
 .welcome {
-  --welcome-bg:   #eaccc4;   /* page background (light pink) */
-  --welcome-card: #d6a79b;   /* the darker pink blocks */
-  --welcome-head: #202e33;   /* heading color */
-  --welcome-link: #61283f;   /* "SSE page" link color */
+  --welcome-bg:   #6cdeda;   /* page background (light pink) */
+  --welcome-card: #2bbead;   /* the darker pink blocks */
+  --welcome-head: #041c1b;   /* heading color */
+  --welcome-link: #226263;   /* "SSE page" link color */
   padding: clamp(7rem, 10vw, 8.5rem) var(--gutter) clamp(3rem, 6vw, 5rem);
   background: var(--welcome-bg);
   color: var(--black);
