@@ -1,0 +1,876 @@
+/* =========================================================
+   Lucia Martin, Digitalized: home page styles
+   Sections: 1 Variables · 2 Base · 3 Header · 4 Buttons · 5 Hero
+             6 About · 7 Creative · 8 Newsletter · 9 Footer · 10 Mobile
+   ========================================================= */
+
+/* ---------- 1. VARIABLES (change colors and spacing here) ---------- */
+:root {
+  --black: #2b1400;
+  --white: #fffef6;
+  --paper: #a1ebff;        /* light grey-lavender background */
+  --grey: #95e4dc;
+  --blue: #007872;         /* outline buttons */
+  --link-blue: #072e3a;    /* big email link in the footer */
+  --clear-white: #f9f9f975;
+  --gutter: clamp(1.25rem, 4vw, 6.5rem);   /* left/right page margin */
+
+  --font-display: "Archivo", "Arial Black", Impact, sans-serif;
+  --font-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;          /* makes Archivo extra wide, like your design */
+  text-transform: uppercase;
+  line-height: 1.02;
+}
+
+p { margin: 0 0 1.1rem; }
+
+a { color: inherit; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: .6rem 1rem;
+  background: var(--white);
+  color: var(--black);
+}
+.skip-link:focus { top: 1rem; }
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. HEADER ---------- */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter);
+  color: var(--white);
+}
+
+.site-header__brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(1rem, 1.9vw, 1.9rem);
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.site-header nav ul {
+  display: flex;
+  gap: clamp(1rem, 2.2vw, 2.25rem);
+}
+
+.site-header nav a {
+  font-weight: 500;
+  font-size: clamp(.9rem, 1.2vw, 1.15rem);
+  text-decoration: none;
+}
+.site-header nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---------- 4. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  padding: 1.1rem 2.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.btn--outline {
+  min-width: 15rem;
+  border-color: var(--blue);
+  color: var(--blue);
+  background: transparent;
+}
+.btn--outline:hover { background: var(--blue); color: var(--black); }
+
+.btn--solid {
+  background: var(--black);
+  color: var(--white);
+}
+.btn--solid:hover { background: #333; }
+
+/* ---------- 5. HERO ---------- */
+/* Layers (top to bottom): dark overlay, your photo, fallback sunset gradient. */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .4)), /* can put in darkening here over hero image if desired to make white text pop */
+    var(--img, none),
+    linear-gradient(180deg, #6f7878 0%, #7b6a66 38%, #b9775a 52%, #3a3a30 68%, #1b261d 82%, #0b100c 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero__content {
+  padding: clamp(7rem, 12vw, 11rem) var(--gutter) 0;
+}
+
+.hero h1 {
+  max-width: clamp(18rem, 40vw, 60rem);
+  margin-bottom: clamp(2.5rem, 6vw, 6rem);
+  font-size: clamp(1.75rem, 3.3vw, 3.6rem);
+}
+
+/* Scrolling "LAS VEGAS, NEVADA" banner */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--white);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee__item {
+  padding-right: .6em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(4rem, 16vw, 17rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- 6. ABOUT PREVIEW ---------- */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 8vw, 10rem);
+  align-items: start;
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter);
+  background: var(--link-blue);
+}
+
+.about__text { max-width: 36rem; }
+
+.about h2 {
+  margin-bottom: 1.75rem;
+  font-size: clamp(2rem, 3.6vw, 3.75rem);
+}
+
+.about .label { margin-top: 2.75rem; }
+
+.about a { text-underline-offset: 4px; }
+
+.about__list {
+  margin: 0 0 2.5rem;
+  padding-left: 2.1rem;
+  list-style: disc;
+}
+.about__list li { margin-bottom: .3rem; }
+
+.photo {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.about__photo {
+  aspect-ratio: 14 / 15;
+  background-image:
+    var(--img, none),
+    linear-gradient(160deg, #d8cdbd, #a89479);
+}
+/* "See my projects" button: under the photo on computers, at the end of the letter on phones */
+.summa__next { margin: 1.75rem 0 0; }
+.summa__next--end { display: none; }
+
+@media (max-width: 800px) {
+  .summa__next--photo { display: none; }
+  .summa__next--end { display: block; margin-top: 2rem; }
+}
+
+/* Arrow that nudges right when the button is hovered */
+.btn__arrow { display: inline-block; transition: transform .2s ease; }
+.btn:hover .btn__arrow,
+.btn:focus-visible .btn__arrow { transform: translateX(.35rem); }
+/* Keep the button's own look inside the letter (white text on black, no underline) */
+.summa__text a.btn--solid {
+  color: var(--white);
+  text-decoration: none;
+}
+/* ---------- 7. CREATIVE WORKS BANNER ---------- */
+.creative {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90vh;
+  padding: 4rem var(--gutter);
+  color: var(--black);
+  text-align: center;
+  background-image:
+    var(--img, none),
+    linear-gradient(135deg, #e8e1d6, #b9a58d);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.creative__content { max-width: 32rem; }
+
+.creative h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(2rem, 4.4vw, 4.4rem);
+}
+
+.creative p { margin-bottom: 2.75rem; font-weight: 500; }
+/* PAPER-colored box behind the title and sub title. */
+.creative__panel {
+  margin-bottom: 2.25rem;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  background: var(--clear-white);
+}
+.creative__panel p { margin-bottom: 0; }
+
+/* ---------- 8. NEWSLETTER ---------- */
+.newsletter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 8rem);
+  align-items: start;
+  padding: clamp(2.5rem, 4vw, 4rem) var(--gutter) clamp(3rem, 5vw, 5rem);
+  background: var(--paper);
+  color: var(--black);
+}
+/* THREE VERTICAL BARS behind the tomatoes, in the "blue" from the variables at the top. */
+.newsletter { position: relative; }
+.newsletter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 6%;      /* distance from the right edge */
+  width: 22%;     /* width of the whole group (three bars plus gaps) */
+  background: linear-gradient(90deg,
+    var(--link-blue) 0 17.6%,     transparent 17.6% 41.2%,
+    var(--link-blue) 41.2% 58.8%, transparent 58.8% 82.4%,
+    var(--link-blue) 82.4% 100%);
+}
+.newsletter > * { position: relative; z-index: 1; }
+.newsletter h2 {
+  margin-bottom: clamp(2.5rem, 7vw, 7rem);
+  font-size: clamp(2rem, 4vw, 4.25rem);
+}
+
+.newsletter__photo {
+  aspect-ratio: 5 / 6;
+  background-image:
+    var(--img, none),
+    linear-gradient(160deg, #cfc6b4, #8f7f68);
+}
+
+/* DRAWING next to "Keep up with me": transparent PNG, shows only its own shape.
+   It fills the right-hand column and sits vertically centered beside the text.
+   To make it smaller, change width (for example 80%). */
+.newsletter__drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: center;
+}
+
+.signup {
+  display: grid;
+  gap: .9rem;
+  max-width: 20rem;
+  margin-top: 2.25rem;
+}
+
+.signup input {
+  width: 100%;
+  padding: 1.1rem 1.5rem;
+  border: 1px solid #d9d8de;
+  border-radius: 0;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+}
+.signup input::placeholder { color: #aaa; }
+
+.signup .btn { justify-self: start; margin-top: .4rem; }
+
+/* ---------- 9. FOOTER ---------- */
+/* The name stays on the left and the email/icons stay on the right at every
+   screen size. Text shrinks with the screen (vw units) instead of wrapping,
+   so the two sides can never run into each other. */
+.site-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
+  align-items: center;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem) var(--gutter);   /* footer height: smaller numbers = shorter */
+  background: var(--paper);
+  color: var(--black);
+}
+
+.site-footer__name {
+  grid-column: 1; grid-row: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(.8rem, 1.5vw, 1.1rem);                 /* name size */
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.site-footer__copy {
+  grid-column: 1; grid-row: 2;
+  margin: .3rem 0 0;
+  font-size: .8rem;
+  line-height: 1.3;
+  opacity: .7;
+}
+
+.site-footer__contact {
+  grid-column: 2; grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+}
+
+.site-footer__email {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(.7rem, 3.5vw, 3.75rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--link-blue);
+}
+.site-footer__email:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+.social { display: flex; gap: 1.1rem; }
+.social a { display: block; color: var(--black); }
+.social svg { display: block; width: 1.6rem; height: 1.6rem; fill: currentColor; }
+.social a:hover { color: var(--link-blue); }
+
+/* ---------- 9b. ABOUT PAGE ---------- */
+/* Header on light pages: dark text instead of white */
+.site-header--dark { color: var(--black); }
+
+/* Underline the link for the page you're on */
+.site-header nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* "In Summa": text on the left, photo on the right */
+.summa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38rem;  gap: clamp(2rem, 8vw, 10rem);
+  align-items: start;
+  padding: clamp(6.5rem, 9vw, 8rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--paper);
+  color: var(--black);
+}
+
+/* .summa h1 {
+  margin-bottom: 2rem;
+  padding-top: clamp(1rem, 2vw, 2rem);
+  font-size: clamp(2.5rem, 5.3vw, 5.5rem); 
+}*/
+
+.summa__text { max-width: 60rem; font-weight: 300; }
+/* Letter text: black body, blue links (the "blue" from the variables at the top) */
+.summa__text { color: var(--black); }
+.summa__text a {
+  color: var(--link-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Letter details */
+.summa__text .letter__date { text-align: right; margin-bottom: 2rem; }
+.summa__text .letter__note { margin-top: 3rem; }
+.letter__list { list-style: decimal; margin: 0 0 1.2rem; padding-left: 1.5rem; }
+.letter__list li { margin-bottom: .2rem; }
+
+/* The orange asterisks. Change the color code to adjust the orange. */
+.asterisk { color: #e8a26b; }
+
+.summa__photo {
+  aspect-ratio: 3 / 4;
+  background-image:
+    var(--img, none),
+    linear-gradient(160deg, #cdbfae, #7d6a55);
+}
+
+/* "Hear it from the source": label on the left, video on the right */
+.source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 8vw, 10rem);
+  align-items: center;
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter) clamp(4rem, 12vw, 11rem);
+  background: var(--white);
+  color: var(--black);
+}
+
+.source__label {
+  margin: 0;
+  padding-left: clamp(0rem, 3.9vw, 3.1rem);
+  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+  font-weight: 500;
+}
+
+.source__video {
+  display: block;
+  width: calc(100% - clamp(0rem, 3.9vw, 3.1rem));
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: linear-gradient(180deg, #9db2cc, #b8aeb8 70%, #6b5a4c);
+}
+
+/* Photo + audio player + small caption, stacked in the right column */
+.summa__media { margin: 0; max-width: 35rem; }   /* 26rem = photo size. Smaller number = smaller photo */
+.summa__audio { display: block; width: 100%; margin-top: 1rem; }
+.summa__caption {
+  margin: .6rem 0 0;
+  font-size: .85rem;
+  line-height: 1.4;
+  color: inherit;
+  opacity: .7;
+}
+/* ---------- 9c. PROJECT / CREATIVE WORK LISTS ---------- */
+/* ---------- 9c. PROJECT / CREATIVE WORK LISTS ---------- */
+.entries {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding: clamp(7rem, 10vw, 8.5rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--white);
+  color: var(--black);
+}
+
+/* One entry = square image on the left, details on the right.
+   The whole rectangle darkens on hover and the whole rectangle is clickable.
+   --pad is the breathing room inside the dark rectangle (the page layout stays the same). */
+.entry {
+  --pad: clamp(.6rem, 1.2vw, 1.1rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1fr);
+  column-gap: 6%;
+  align-items: center;
+  padding: var(--pad);
+  margin: calc(var(--pad) * -1);
+}
+
+.entry__image {
+  display: block;
+  aspect-ratio: 1 / 1;
+  background-image: var(--img, none), linear-gradient(160deg, #cdbfae, #7d6a55);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* Different placeholder colors so the entries are easy to tell apart until you add photos */
+.entry:nth-child(3n+2) .entry__image {
+  background-image: var(--img, none), linear-gradient(160deg, #c9c3b8, #877d6d);
+}
+.entry:nth-child(3n) .entry__image {
+  background-image: var(--img, none), linear-gradient(160deg, #bdb6a8, #5f564a);
+}
+
+/* The translucent darker rectangle over the WHOLE entry (image + text) on hover.
+   Change .4 to make it lighter (smaller number) or darker (bigger number). */
+.entry::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .1);
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+.entry:hover::after,
+.entry:focus-within::after { opacity: 1; }
+
+/* Makes the "Read More" link cover the whole entry, so clicking anywhere goes to the page */
+.entry__more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.entry__date {
+  margin: 0 0 1.25rem;
+  font-size: clamp(.85rem, 1.15vw, 1.1rem);
+  font-weight: 500;
+}
+
+.entry__title {
+  margin-bottom: clamp(1.5rem, 4vw, 4rem);
+  font-size: clamp(1.6rem, 3.3vw, 3.5rem);
+}
+
+/* Small caption under the title (Projects page) */
+.entry__title:has(+ .entry__caption) { margin-bottom: .75rem; }
+.entry__caption {
+  max-width: 34rem;
+  margin: 0 0 clamp(1.5rem, 4vw, 4rem);
+  font-size: clamp(.85rem, 1.05vw, 1rem);
+  line-height: 1.45;
+  color: #6b6b70;
+}
+
+.entry__more {
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.entry__more:hover { text-decoration-thickness: 3px; }
+
+/* ---------- 9d. DETAIL ("READ MORE") PAGES ---------- */
+.detail {
+  padding: clamp(7rem, 10vw, 8.5rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--white);
+  color: var(--black);
+}
+
+.detail__back {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+
+.detail__date {
+  margin: 0 0 1rem;
+  font-weight: 500;
+}
+
+.detail h1 {
+  margin-bottom: 2.5rem;
+  font-size: clamp(2rem, 5vw, 5rem);
+}
+
+.detail__image {
+  width: 100%;
+  margin-bottom: 2.5rem;
+  aspect-ratio: 16 / 9;
+  background-image: var(--img, none), linear-gradient(160deg, #cdbfae, #7d6a55);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.detail__body { max-width: 42rem; }
+
+/* ---------- 9e. CV PAGE (PDF reader) ---------- */
+.cv {
+  padding: clamp(7rem, 10vw, 8.5rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--white);
+  color: var(--black);
+}
+
+.cv h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.5rem, 5.3vw, 5.5rem);
+}
+
+.cv__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.75rem;
+  margin: 0 0 1.5rem;
+  font-weight: 500;
+}
+.cv__links a { text-underline-offset: 4px; }
+
+/* The PDF window. Change 85vh to make it taller or shorter. */
+.cv__viewer {
+  display: block;
+  width: 100%;
+  height: 85vh;
+  min-height: 30rem;
+  border: 1px solid #d9d8de;
+  background: var(--paper);
+}
+.cv__viewer p { padding: 1.5rem; margin: 0; }
+/* Previous / Next links at the bottom of each detail page */
+.detail__pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid #d9d8de;
+}
+.detail__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  max-width: 45%;
+  text-decoration: none;
+}
+.detail__pager-link--next { margin-left: auto; text-align: right; }
+.detail__pager-label { font-weight: 500; font-size: .95rem; }
+.detail__pager-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(1rem, 2vw, 1.75rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.detail__pager-link:hover .detail__pager-title {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ---------- 9f. STORY PAGE (images, text and small captions) ---------- */
+/* Space around each image block. The first image sits right under the title. */
+.story__figure { margin: clamp(2.5rem, 5vw, 4.5rem) auto; max-width: 34rem; }
+.detail h1 + .story__figure { margin-top: 0; }
+.story__figure--large { max-width: 60rem; }
+.story__figure--large .story__image { max-width: none; }
+
+
+/* The image. Landscape by default; the classes below change the shape. */
+.story__image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background-image: var(--img, none), linear-gradient(160deg, #cdbfae, #7d6a55);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.story__image--wide   { aspect-ratio: 16 / 9; max-width: 34rem; }
+.story__image--square { aspect-ratio: 1 / 1; max-width: 34rem; }
+.story__image--tall   { aspect-ratio: 4 / 5; max-width: 34rem; }
+/* One bigger image: add story__figure--large to a figure */
+
+/* Small, discreet caption under each image */
+.story__caption {
+  margin: .7rem 0 0;
+  font-size: .85rem;
+  line-height: 1.4;
+  color: #6b6b70;
+}
+
+/* The writing between images */
+.story__text { max-width: 40rem; margin-inline: auto; }
+.story__text p { margin-bottom: 1.4rem; line-height: 1.7; }
+.story__text p:last-child { margin-bottom: 0; }
+/* ---------- 10. MOBILE / TABLET ---------- */
+@media (max-width: 800px) {
+  .site-header { flex-direction: column; align-items: flex-start; gap: .75rem; }
+  .site-header nav ul { flex-wrap: wrap; gap: .5rem 1.25rem; }
+
+  .hero h1 { max-width: none; }
+
+  .about,
+  .newsletter,
+  .summa,
+  .source { grid-template-columns: 1fr; }
+  .newsletter::before { display: none; }
+  .summa__photo { aspect-ratio: 4 / 5; }
+  .summa__photo {width: 100%;}
+  .summa__media { order: -1; justify-self: start; }
+  .source__label { padding-left: 0; }
+  .source__video { width: 100%; }
+
+  .entries { gap: 3rem; }
+  .entry { grid-template-columns: 1fr; row-gap: 1.25rem; }
+  .detail__image { aspect-ratio: 4 / 3; }
+
+  .about__photo,
+  .newsletter__photo { aspect-ratio: 4 / 5; }
+
+  .newsletter h2 { margin-bottom: 2rem; }
+
+  .site-footer__contact { gap: 1rem; }
+  .social svg { width: 1.3rem; height: 1.3rem; }
+}
+
+/* Respect people who ask their device to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
+}
+
+/* ---------- 9g. PHOTO + TEXT PAGE LAYOUT (wide photo, text, two columns, row of three) ---------- */
+.pg-photo { margin: 0; }
+.pg-photo__image {
+  width: 100%;
+  aspect-ratio: 4 / 5;      /* 4 / 5 = portrait. Try 1 / 1 for square */
+  background-image: var(--img, none), linear-gradient(160deg, #cdbfae, #7d6a55);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.pg-photo__image--wide { aspect-ratio: 16 / 9; }
+
+/* Small, discreet caption (same as the other pages) */
+.pg-photo__caption { margin: .7rem 0 0; font-size: .85rem; line-height: 1.4; color: #6b6b70; }
+
+.pg-text p { margin-bottom: 1.4rem; line-height: 1.7; }
+.pg-text p:last-child { margin-bottom: 0; }
+
+.detail > .pg-photo { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.detail > .pg-text  { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+
+.pg-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.pg-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+@media (max-width: 800px) {
+  .pg-cols,
+  .pg-row { grid-template-columns: 1fr; }
+}
+/* ---------- 9h. GALLERY PAGE (grid of photos, caption appears on hover) ---------- */
+.gallery__intro { max-width: 40rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.gallery__intro p { line-height: 1.7; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* photos per row on a computer */
+  gap: clamp(.75rem, 1.6vw, 1.5rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.gallery__item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  outline-offset: 3px;
+}
+
+.gallery__image {
+  width: 100%;
+  aspect-ratio: 4 / 5;                     /* 1 / 1 = square */
+  background-image: var(--img, none), linear-gradient(160deg, #cdbfae, #7d6a55);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Dark layer + caption, hidden until hover (or keyboard focus) */
+.gallery__item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);          /* darkness: higher number = darker */
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+
+.gallery__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  padding: 1.25rem;
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.gallery__item:hover::after,
+.gallery__item:focus-visible::after,
+.gallery__item:hover .gallery__caption,
+.gallery__item:focus-visible .gallery__caption { opacity: 1; }
+.gallery__item:hover .gallery__caption,
+.gallery__item:focus-visible .gallery__caption { transform: none; }
+
+/* Phones and tablets have no hover, so the caption sits under each photo instead */
+@media (hover: none) {
+  .gallery__item { overflow: visible; }
+  .gallery__item::after { display: none; }
+  .gallery__caption {
+    position: static;
+    padding: .7rem 0 0;
+    color: #6b6b70;
+    font-size: .85rem;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}

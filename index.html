@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucia Martin, Digitalized</title>
+  <meta name="description" content="The personal site of Lucia Martin: about, projects, creative works and CV.">
+
+  <!-- Fonts: Archivo (headings) and Space Grotesk (body), free from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header">
+    <a class="site-header__brand" href="index.html">Lucia Martin, Digitalized</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="creative-works.html">Creative Works</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <!-- To change the photo: put your image in the images folder and edit the file name below. -->
+    <section class="hero" style="--img: url('images/hero.jpg')">
+      <div class="hero__content">
+        <h1>My name is Lucia, but my friends call me Lucy.</h1>
+        <a class="btn btn--outline" href="projects.html">What I've been up to</a>
+      </div>
+
+      <!-- Scrolling banner. It repeats the same phrase twice so the loop looks seamless.
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__item">Placeholder Text.</span>
+          <span class="marquee__item">Placeholder Text.</span>
+        </div>
+      </div> -->
+    </section> 
+
+    <!-- ============ ABOUT PREVIEW ============ -->
+    <section class="about" id="about">
+      <div class="about__text">
+        <h2>What you'll find here.</h2>
+
+        <p>Resumes are classic, but like most things, they could be better. </p>
+        <p>For instance, my resume would never tell you about:</p>
+        <ul class="about__list">
+        <li>My passion for connecting people.</li>
+        <li>My core values (curiosity, compassion, integrity).</li>
+        <li>Or that right now I’m on the hunt for the best vegetarian pho in Seattle.</li>
+    </ul>
+    
+        <p>I created this portfolio to practice virtual design, brand building, and to hone my own artistic vision. As our world hurtles further into the age of AI, I think it is crucial we make sure to see and celebrate the 'human' in eachother. </p>
+    
+        <p>On that note, here's the 'human' in me :)</p>
+
+
+
+        <a class="btn btn--outline" href="about.html">About me</a>
+      </div>
+
+      <div class="photo about__photo" role="img" aria-label="Portrait of Lucia" style="--img: url('images/portrait.jpg')"></div>
+    </section>
+
+    <!-- ============ CREATIVE WORKS BANNER ============ -->
+    <section class="creative" style="--img: url('images/creative.jpg')">
+      <div class="creative__content">
+  <div class="creative__panel">
+        <h2>Paints, Clay, Words. </h2>
+        <p>Here are some lucy originals that I am proud of.</p>
+      </div>
+  <a class="btn btn--solid" href="creative-works.html">Creative works</a>
+</div>
+    </section>
+
+    <!-- ============ EMAIL SIGN-UP ============ -->
+    <section class="newsletter" id="newsletter">
+      <div class="newsletter__text">
+        <h2>Keep up with me ;)</h2>
+
+        <p>what did the dad tomato say to the baby tomato that wasn't on lucy's mailing list?</p>
+        <p>ketchup!</p>
+        <p>~~~</p>
+        <p>drop your email to get monthly updates about what ya girl's got goin on.</p>
+
+        <!-- This form does not send anywhere yet. See the notes I gave you about connecting an email service. -->
+        <form class="signup" action="https://gmail.us19.list-manage.com/subscribe/post?u=5c17e818f64d00d5c1d08fa8b&amp;id=d1d7a6a83c&amp;f_id=00f9c2e1f0" method="post" target="_blank">
+  <label class="visually-hidden" for="first-name">First name</label>
+  <input id="first-name" name="FNAME" type="text" placeholder="First Name" autocomplete="given-name" required>
+
+  <label class="visually-hidden" for="last-name">Last name</label>
+  <input id="last-name" name="LNAME" type="text" placeholder="Last Name" autocomplete="family-name">
+
+  <label class="visually-hidden" for="email">Email address</label>
+  <input id="email" name="EMAIL" type="email" placeholder="Email Address" autocomplete="email" required>
+
+  <!-- Mailchimp's spam trap: leave it hidden and empty. -->
+  <div style="position: absolute; left: -5000px;" aria-hidden="true">
+    <input type="text" name="b_5c17e818f64d00d5c1d08fa8b_d1d7a6a83c" tabindex="-1" value="">
+  </div>
+
+  <button class="btn btn--solid" type="submit">Add me</button>
+</form>
+      </div>
+
+      <!-- DRAWING: a PNG with a transparent background, so only the shape shows.
+           To swap it, replace images/drawing.png (keep the same name), or change the file name below. -->
+      <img class="newsletter__drawing" src="images/drawing.png" alt="Drawing of two tomatoes" width="694" height="321">
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p class="site-footer__name">Lucia Martin, Digitalized</p>
+<p class="site-footer__copy">Lucia Martin 2026 &copy; All Rights Reserved</p>
+
+    <div class="site-footer__contact">
+      
+
+      <ul class="social">
+        <li>
+          <a href="https://www.linkedin.com/in/lucia-claire/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.2" cy="4.2" r="2.2"/><rect x="2.2" y="9" width="4" height="12"/><path d="M9.5 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.6 0 4.7 2.3 4.7 5.5V21h-4v-6.1c0-1.5-.1-2.8-1.9-2.8s-2.4 1.3-2.4 2.8V21h-4.2z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/scc.sse" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.2"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
