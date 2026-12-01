@@ -1,3 +1,1 @@
 # portfolio
-
-# all about me
