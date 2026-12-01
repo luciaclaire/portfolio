@@ -874,3 +874,73 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 800px) {
   .gallery { grid-template-columns: repeat(2, 1fr); }
 }
+
+
+/* ---------- 9i. WELCOME / THANK-YOU PAGE (people land here after signing up) ---------- */
+.welcome {
+  --welcome-bg:   #eaccc4;   /* page background (light pink) */
+  --welcome-card: #d6a79b;   /* the darker pink blocks */
+  --welcome-head: #202e33;   /* heading color */
+  --welcome-link: #61283f;   /* "SSE page" link color */
+  padding: clamp(7rem, 10vw, 8.5rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--welcome-bg);
+  color: var(--black);
+}
+
+/* The centered column of blocks */
+.welcome__column {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.6rem);
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+/* The empty top and bottom blocks. Add a photo with style="--img: url('images/...')", or leave them plain. */
+.welcome__block {
+  min-height: clamp(6rem, 14vw, 9.5rem);
+  background-color: var(--welcome-card);
+  background-image: var(--img, none);
+  background-size: cover;
+  background-position: center;
+}
+
+.welcome__card {
+  padding: clamp(2rem, 4vw, 2.75rem) clamp(1.25rem, 3vw, 1.75rem) clamp(2.25rem, 4vw, 3rem);
+  background: var(--welcome-card);
+}
+
+.welcome__card h1 {
+  margin-bottom: 2rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-stretch: 100%;
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  text-transform: none;
+  color: var(--welcome-head);
+}
+
+.welcome__card p { margin-bottom: 1.6rem; line-height: 1.6; }
+.welcome__card p:last-of-type { margin-bottom: 0; }
+.welcome__card a { text-underline-offset: 3px; }
+.welcome__card a.welcome__link { color: var(--welcome-link); }
+
+/* Round black social icons */
+.welcome__social {
+  display: flex;
+  justify-content: center;
+  gap: 1.3rem;
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+}
+.welcome__social a {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--welcome-card);
+}
+.welcome__social a:hover { background: #333; }
+.welcome__social svg { width: 55%; height: 55%; fill: currentColor; }
+.welcome__social svg [stroke] { fill: none; }
