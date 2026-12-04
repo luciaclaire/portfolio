@@ -944,3 +944,140 @@ ul { margin: 0; padding: 0; list-style: none; }
 .welcome__social a:hover { background: #333; }
 .welcome__social svg { width: 55%; height: 55%; fill: currentColor; }
 .welcome__social svg [stroke] { fill: none; }
+
+
+
+/* ---------- 9j. BLOG-STYLE ARTICLE PAGE (SSE): photos tucked beside the text ---------- */
+.post {
+  padding: clamp(7rem, 10vw, 8.5rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--white);
+  color: var(--black);
+}
+/* One centered column for everything. Make it wider or narrower here. */
+.post > * { max-width: 52rem; margin-left: auto; margin-right: auto; }
+/* Back link, byline, title and the top photo line up with the left edge of the page, like the other pages */
+.post > .post__back,
+.post > .post__byline,
+.post > h1,
+.post > .post__hero { max-width: none; margin-left: 0; margin-right: 0; }
+.post > .detail__pager { max-width: none; margin-left: 0; margin-right: 0; }
+.post__back {
+  display: block;
+  width: fit-content;
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+.post__byline { margin-bottom: 1rem; font-weight: 500; }
+.post h1 { margin-bottom: 2.5rem; font-size: clamp(2.2rem, 6vw, 4.75rem); }
+
+/* Each section keeps its own photos, so a photo never spills into the next heading */
+.post__section { display: flow-root; margin-bottom: clamp(2.25rem, 4vw, 3.25rem); }
+.post__section p { line-height: 1.75; margin-bottom: 1.25rem; }
+.post__section p:last-child { margin-bottom: 0; }
+.post__section a { text-underline-offset: 3px; }
+
+/* Bold subheadings */
+.post h2, .post h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-stretch: 90%;
+  text-transform: none;
+  line-height: 1.2;
+  margin: 0 0 .9rem;
+}
+.post h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); }
+.post h3 { font-size: clamp(1.2rem, 2vw, 1.4rem); }
+
+/* Subheadings: same wide, heavy headline style as the rest of the site */
+
+/* Drop cap on the first paragraph */
+.post__lede::first-letter {
+  float: left;
+  padding: .3rem .6rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 4.4rem;
+  line-height: .78;
+}
+
+/* Photos: they sit to the left or right of the text, and the words wrap around them */
+.post__figure { margin: .35rem 0 1rem; width: min(60%, 23.4rem); }
+.post__figure--left  { float: left;  margin-right: clamp(1.25rem, 3vw, 2rem); }
+.post__figure--right { float: right; margin-left:  clamp(1.25rem, 3vw, 2rem); }
+.post__figure--small { width: min(49.4%, 18.2rem); }
+.post__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;                       /* 3 / 4 = tall photo, 1 / 1 = square */
+  background-image: var(--img, none), linear-gradient(160deg, #cdbfae, #7d6a55);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.post__img--tall   { aspect-ratio: 3 / 4; }
+.post__img--square { aspect-ratio: 1 / 1; }
+.post__img--wide   { aspect-ratio: 16 / 9; }
+
+.post__caption { margin: .6rem 0 0; font-size: .85rem; line-height: 1.4; color: #6b6b70; }
+
+/* Wide items (top photo, slideshow, video) fill the column */
+.post__wide { margin: 0 auto clamp(2.5rem, 5vw, 3.5rem); }
+
+/* Pull quote */
+.post__pullquote {
+  clear: both;
+  margin: 2rem 0 .5rem;
+  padding: 1.25rem 0 1.25rem 1.5rem;
+  border-left: 4px solid var(--blue);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* Slideshow */
+.slides { margin-top: 1.75rem; }
+.slides__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: var(--paper);
+}
+.slides__track::-webkit-scrollbar { display: none; }
+.slides__track:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.slides__page {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  aspect-ratio: 4 / 3;                       /* match the shape of your PDF pages */
+  background-image: var(--img, none);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.slides__bar { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+.slides__count { margin: 0; font-size: .95rem; font-weight: 500; min-width: 4rem; text-align: center; }
+.slides__btn {
+  width: 2.75rem; height: 2.75rem;
+  border: 1px solid var(--black); border-radius: 50%;
+  background: transparent; color: var(--black);
+  font: inherit; font-size: 1.1rem; cursor: pointer;
+}
+.slides__btn:hover { background: var(--black); color: var(--white); }
+.slides__pdf { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
+
+/* Video */
+.post__video-frame { aspect-ratio: 16 / 9; background: #111; }
+.post__video-frame iframe,
+.post__video-frame video { display: block; width: 100%; height: 100%; border: 0; }
+.post__video-placeholder { display: grid; place-items: center; height: 100%; color: #aaa; font-size: .95rem; }
+.post__section .post__video { margin-top: 1.75rem; margin-bottom: 0; clear: both; }
+
+/* Phones: photos go full width between paragraphs */
+@media (max-width: 700px) {
+  .post__figure,
+  .post__figure--small { float: none; width: 100%; margin: 1.25rem 0; }
+  .post__lede::first-letter { font-size: 3.6rem; }
+}
