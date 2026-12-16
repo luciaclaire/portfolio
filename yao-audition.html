@@ -21,14 +21,14 @@
       <ul>
         <li><a href="about.html">About</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="creative-works.html" aria-current="page">Creative Works</a></li>
+        <li><a href="creative-works.html" aria-current="page">Art Things</a></li>
         <li><a href="cv.html">CV</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main" class="detail">
-    <a class="detail__back" href="creative-works.html">&larr; Back to Creative Works</a>
+    <a class="detail__back" href="creative-works.html">&larr; Back to Art Things</a>
 
     <!-- Placeholder date: replace with the real one. -->
     <p class="detail__date">06.11.2023</p>
@@ -40,21 +40,85 @@
     </div>
 
     <!-- =====================================================================
-         THE PLAYLIST (all the videos in one player)
-         To use a different playlist: open it on YouTube (it must be Public or Unlisted),
-         copy the code after "list=" in its web address, and paste it in place of the
-         code after "list=" below.
+         VIDEO PLAYER + SIDE LIST
+         Click a piece in the list to play it in the big player.
+         To change a video: replace its code (the 11 letters after "v=" in its YouTube link)
+         in all three places in that <li>: href, data-video and the thumbnail address.
          ===================================================================== -->
-    <figure class="playlist">
-      <div class="playlist__frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLcy4gdN_vzTjiG1N01l3Hfnlf83SMf6xm"
+    <section class="yao" aria-label="Audition videos">
+      <div class="yao__player">
+        <iframe id="yao-player"
+                src="https://www.youtube-nocookie.com/embed/1TBwhIvuGRc?list=PLcy4gdN_vzTjiG1N01l3Hfnlf83SMf6xm&amp;rel=0"
                 title="YAO Audition videos" loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen></iframe>
       </div>
-      <figcaption class="playlist__caption">Use arrows to toggle through the playlist.</figcaption>
-    </figure>
-    <nav class="detail__pager" aria-label="More in Creative Works">
+
+      <div class="yao__side">
+        <p class="yao__heading">The audition <span>&middot; 4 videos</span></p>
+        <ol class="yao__list">
+          <li>
+            <a class="yao__track" href="https://www.youtube.com/watch?v=1TBwhIvuGRc&amp;list=PLcy4gdN_vzTjiG1N01l3Hfnlf83SMf6xm" data-video="1TBwhIvuGRc" data-index="1" aria-current="true">
+              <img class="yao__thumb" src="https://i.ytimg.com/vi/1TBwhIvuGRc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+              <span class="yao__info">
+                <span class="yao__num">01</span>
+                <span class="yao__piece">Tango Etude No. 3</span>
+                <span class="yao__composer">Astor Piazzolla</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="yao__track" href="https://www.youtube.com/watch?v=dpGFnEG_u1s&amp;list=PLcy4gdN_vzTjiG1N01l3Hfnlf83SMf6xm" data-video="dpGFnEG_u1s" data-index="2">
+              <img class="yao__thumb" src="https://i.ytimg.com/vi/dpGFnEG_u1s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+              <span class="yao__info">
+                <span class="yao__num">02</span>
+                <span class="yao__piece">Solo Excerpt</span>
+                <span class="yao__composer">Georges Bizet</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="yao__track" href="https://www.youtube.com/watch?v=w41o9D-5ySM&amp;list=PLcy4gdN_vzTjiG1N01l3Hfnlf83SMf6xm" data-video="w41o9D-5ySM" data-index="3">
+              <img class="yao__thumb" src="https://i.ytimg.com/vi/w41o9D-5ySM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+              <span class="yao__info">
+                <span class="yao__num">03</span>
+                <span class="yao__piece">Solo Excerpt</span>
+                <span class="yao__composer">Ludwig van Beethoven</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="yao__track" href="https://www.youtube.com/watch?v=JMOJw5TGVPY&amp;list=PLcy4gdN_vzTjiG1N01l3Hfnlf83SMf6xm" data-video="JMOJw5TGVPY" data-index="4">
+              <img class="yao__thumb" src="https://i.ytimg.com/vi/JMOJw5TGVPY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+              <span class="yao__info">
+                <span class="yao__num">04</span>
+                <span class="yao__piece">Solo Excerpt</span>
+                <span class="yao__composer">Felix Mendelssohn</span>
+              </span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Makes the list swap videos in the player (instead of opening YouTube) -->
+    <script>
+      (function () {
+        var player = document.getElementById('yao-player');
+        var tracks = document.querySelectorAll('.yao__track');
+        tracks.forEach(function (track) {
+          track.addEventListener('click', function (e) {
+            e.preventDefault();
+            player.src = 'https://www.youtube-nocookie.com/embed/' + track.dataset.video +
+                         '?list=PLcy4gdN_vzTjiG1N01l3Hfnlf83SMf6xm&index=' + track.dataset.index + '&rel=0&autoplay=1';
+            tracks.forEach(function (t) { t.removeAttribute('aria-current'); });
+            track.setAttribute('aria-current', 'true');
+          });
+        });
+      })();
+    </script>
+
+    <nav class="detail__pager" aria-label="More in Art Things">
       <a class="detail__pager-link detail__pager-link--prev" href="tok.html">
         <span class="detail__pager-label">&larr;</span>
         <span class="detail__pager-title">IB Theory of Knowledge Project</span>
@@ -68,7 +132,7 @@
 
   <footer class="site-footer">
     <p class="site-footer__name">Lucia Martin, Digitalized</p>
-    <p class="site-footer__copy">Lucia Martin 2026 &copy; All Rights Reserved</p>
+    <p class="site-footer__copy">&copy; 2026 Lucia Martin</p>
 
     <div class="site-footer__contact">
       <ul class="social">
