@@ -8,11 +8,13 @@
 :root {
   --black: #2b1400;
   --white: #fffef6;
-  --paper: #a1ebff;        /* light grey-lavender background */
+  --paper: #f68351;        /* light grey-lavender background */
   --grey: #95e4dc;
   --blue: #007872;         /* outline buttons */
   --link-blue: #072e3a;    /* big email link in the footer */
   --clear-white: #f9f9f975;
+  --brown: #edb892;        /* chocolate: email sign-up background */
+  --caramel: #321b04;      /* light brown: email sign-up text */
   --gutter: clamp(1.25rem, 4vw, 6.5rem);   /* left/right page margin */
 
   --font-display: "Archivo", "Arial Black", Impact, sans-serif;
@@ -288,72 +290,134 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .creative__panel p { margin-bottom: 0; }
 
-/* ---------- 8. NEWSLETTER ---------- */
-.newsletter {
+/* ---------- 8. FEATURED PROJECT (left) + EMAIL SIGN-UP (right) ---------- */
+/* Two halves side by side, each with its own background color. */
+.split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 6vw, 8rem);
-  align-items: start;
-  padding: clamp(2.5rem, 4vw, 4rem) var(--gutter) clamp(3rem, 5vw, 5rem);
-  background: var(--paper);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   color: var(--black);
 }
-/* THREE VERTICAL BARS behind the tomatoes, in the "blue" from the variables at the top. */
-.newsletter { position: relative; }
-.newsletter::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 6%;      /* distance from the right edge */
-  width: 22%;     /* width of the whole group (three bars plus gaps) */
-  background: linear-gradient(90deg,
-    var(--link-blue) 0 17.6%,     transparent 17.6% 41.2%,
-    var(--link-blue) 41.2% 58.8%, transparent 58.8% 82.4%,
-    var(--link-blue) 82.4% 100%);
+
+/* Inner spacing for both halves: page margin on the outside edge, a smaller gap toward the middle */
+.newsletter,
+.featured {
+  padding: clamp(3rem, 5vw, 5rem) clamp(1.5rem, 3.5vw, 4rem);
 }
-.newsletter > * { position: relative; z-index: 1; }
+.featured   { padding-left: var(--gutter); }
+.newsletter { padding-right: var(--gutter); }
+
+/* RIGHT HALF: chocolate with caramel text (change --brown / --caramel in the variables at the top).
+   One column, centered in the middle of the rectangle both ways. */
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* centered left-to-right */
+  justify-content: center;   /* centered top-to-bottom */
+  background: var(--brown);
+  color: var(--caramel);
+}
+/* The column itself. Everything inside shares its left edge. Change 30rem to make it wider. */
+.newsletter__inner { width: 100%; max-width: 30rem; }
+
 .newsletter h2 {
-  margin-bottom: clamp(2.5rem, 7vw, 7rem);
-  font-size: clamp(2rem, 4vw, 4.25rem);
+  margin-bottom: 1rem;
+  font-weight: 800;
+  font-stretch: 62%;   /* tall and narrow, instead of the extra-wide headings elsewhere */
+  font-size: clamp(1.9rem, 3.3vw, 3.5rem);
+  line-height: .95;
 }
 
-.newsletter__photo {
-  aspect-ratio: 5 / 6;
-  background-image:
-    var(--img, none),
-    linear-gradient(160deg, #cfc6b4, #8f7f68);
+/* "ketchup!" on the left, the tomatoes pushed to the right edge of the text column */
+.newsletter__punchline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: .25rem 0;
 }
-
-/* DRAWING next to "Keep up with me": transparent PNG, shows only its own shape.
-   It fills the right-hand column and sits vertically centered beside the text.
-   To make it smaller, change width (for example 80%). */
+.newsletter .newsletter__punchline-row p { margin: 0; }
 .newsletter__drawing {
-  display: block;
-  width: 100%;
+  width: 10rem;       /* tomato size */
   height: auto;
-  align-self: center;
 }
 
+.newsletter p { margin-bottom: .5rem; font-weight: 500; }
+.newsletter .newsletter__punchline { font-weight: 700; }
+.newsletter .newsletter__squiggle { margin: 1rem 0 .5rem; letter-spacing: .2em; }
+
+/* The form: first and last name side by side, email full width, then the button */
 .signup {
   display: grid;
-  gap: .9rem;
-  max-width: 20rem;
-  margin-top: 2.25rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .75rem;
+  margin-top: .75rem;
 }
+.signup #email { grid-column: 1 / -1; }
+.signup .btn { align-self: end; justify-self: start; margin-top: .5rem; }
 
 .signup input {
   width: 100%;
-  padding: 1.1rem 1.5rem;
-  border: 1px solid #d9d8de;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--caramel);
   border-radius: 0;
-  background: var(--white);
-  color: var(--black);
+  background: var(--caramel);   /* caramel boxes */
+  color: var(--brown);          /* chocolate typing */
   font: inherit;
 }
-.signup input::placeholder { color: #aaa; }
+.signup input::placeholder { color: #7a5230; }
 
-.signup .btn { justify-self: start; margin-top: .4rem; }
+/* "Add me" button: chocolate with a caramel outline; fills with caramel on hover */
+.newsletter .btn--solid { background: var(--brown); border-color: var(--caramel); color: var(--caramel); }
+.newsletter .btn--solid:hover { background: var(--caramel); color: var(--brown); }
+
+/* LEFT HALF: dark blue with white text, same as the "What you'll find here" section */
+.featured { background: var(--link-blue); color: var(--white); }
+
+/* The featured photo, with the tag laid over it */
+.featured__media {
+  position: relative;
+  margin-bottom: clamp(2rem, 3vw, 2.75rem);
+}
+.featured__image {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background-image: var(--img, none), linear-gradient(160deg, #cdbfae, #7d6a55);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* "Featured project" tag on the photo's top-left corner */
+.featured__tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: .55rem 1rem;
+  background: var(--link-blue);
+  color: var(--white);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  pointer-events: none;   /* clicks go through to the photo link */
+}
+/* The arrow after the words nudges right when you hover over the featured half */
+.featured__tag-arrow { display: inline-block; margin-left: .35em; transition: transform .2s ease; }
+.featured:hover .featured__tag-arrow { transform: translateX(.3rem); }
+@media (prefers-reduced-motion: reduce) {
+  .featured__tag-arrow { transition: none; }
+}
+
+.featured h2 {
+  margin-bottom: 1rem;
+  font-weight: 800;
+  font-stretch: 62%;   /* tall and narrow, instead of the extra-wide headings elsewhere */
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: .95;
+}
+.featured > p { max-width: 32rem; margin-bottom: 1.75rem; font-weight: 500; }
+/* The button is the same outline style as the "About me" button */
 
 /* ---------- 9. FOOTER ---------- */
 /* The name stays on the left and the email/icons stay on the right at every
@@ -731,10 +795,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero h1 { max-width: none; }
 
   .about,
-  .newsletter,
+  .split,
   .summa,
   .source { grid-template-columns: 1fr; }
-  .newsletter::before { display: none; }
+  .newsletter,
+  .featured { padding-inline: var(--gutter); }
   .summa__photo { aspect-ratio: 4 / 5; }
   .summa__photo {width: 100%;}
   .summa__media { order: -1; justify-self: start; }
@@ -745,10 +810,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .entry { grid-template-columns: 1fr; row-gap: 1.25rem; }
   .detail__image { aspect-ratio: 4 / 3; }
 
-  .about__photo,
-  .newsletter__photo { aspect-ratio: 4 / 5; }
-
-  .newsletter h2 { margin-bottom: 2rem; }
+  .about__photo { aspect-ratio: 4 / 5; }
 
   .site-footer__contact { gap: 1rem; }
   .social svg { width: 1.3rem; height: 1.3rem; }
@@ -1090,34 +1152,3 @@ ul { margin: 0; padding: 0; list-style: none; }
 .playlist__placeholder { display: grid; place-items: center; height: 100%; color: #aaa; font-size: .95rem; }
 /* Small, discreet caption (same as the other pages) */
 .playlist__caption { margin: .7rem 0 0; font-size: .85rem; line-height: 1.4; color: #6b6b70; }
-
-/* ---------- FEATURED PROJECT (home page) ---------- */
-.featured {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(2rem, 6vw, 7rem);
-  align-items: center;
-  padding: clamp(3rem, 6vw, 6rem) var(--gutter);
-  background: var(--white);
-  color: var(--black);
-}
-.featured__image {
-  display: block;
-  aspect-ratio: 4 / 3;
-  background-image: var(--img, none), linear-gradient(160deg, #cdbfae, #7d6a55);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-.featured__text { max-width: 32rem; }
-.featured__label { margin: 0 0 1rem; }
-.featured h2 {
-  margin-bottom: 1.5rem;
-  font-size: clamp(2rem, 3.6vw, 3.75rem);
-}
-.featured p { margin-bottom: 2rem; }
-.featured .btn--solid { color: var(--white); text-decoration: none; }
-
-@media (max-width: 760px) {
-  .featured { grid-template-columns: minmax(0, 1fr); }
-}
