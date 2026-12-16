@@ -306,17 +306,20 @@ ul { margin: 0; padding: 0; list-style: none; }
 .newsletter { padding-right: var(--gutter); }
 
 /* RIGHT HALF: mint background with dark-blue text.
-   One column, centered in the middle of the rectangle both ways. */
+   One column, centered left-to-right. It fills the full height so the form (and its
+   "Add me" button) can sit at the bottom, level with the "Read more" button on the left. */
 .newsletter {
   display: flex;
   flex-direction: column;
   align-items: center;       /* centered left-to-right */
-  justify-content: center;   /* centered top-to-bottom */
   background: var(--grey);      /* mint (the --grey variable at the top) */
   color: var(--link-blue);
 }
 /* The column itself. Everything inside shares its left edge. Change 30rem to make it wider. */
-.newsletter__inner { width: 100%; max-width: 30rem; }
+.newsletter__inner { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 30rem; }
+.newsletter .signup { margin-top: auto; }   /* pushes the form down to the bottom */
+/* Tighter gap between "drop your email..." and the first name box (helps the buttons line up) */
+.newsletter__inner > p:last-of-type { margin-bottom: 0; }
 
 .newsletter h2 {
   margin-bottom: 1rem;
@@ -352,7 +355,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin-top: .75rem;
 }
 .signup #email { grid-column: 1 / -1; }
-.signup .btn { align-self: end; justify-self: start; margin-top: .5rem; }
+.signup .btn {
+  align-self: end;
+  justify-self: start;
+  margin-top: 1.25rem;    /* space between the email box and the button */
+  line-height: inherit;   /* same height as the "Read more" link button, so the two line up exactly */
+}
 
 .signup input {
   width: 100%;
@@ -371,6 +379,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* LEFT HALF: dark blue with white text, same as the "What you'll find here" section */
 .featured { background: var(--link-blue); color: var(--white); }
+
+/* Stack the featured half in a column and pin the "Read more" button to the bottom,
+   so it always lines up with the "Add me" button on the right */
+.featured { display: flex; flex-direction: column; }
+.featured > .btn { align-self: flex-start; margin-top: auto; }
 
 /* The featured photo, with the tag laid over it */
 .featured__media {
