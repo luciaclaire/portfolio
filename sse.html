@@ -45,6 +45,8 @@
       <figcaption class="post__caption">Getting one of our meetings started and introducing our guest speaker.</figcaption>
     </figure>
 
+    <!-- The light mint panel behind the story (from under the top photo to the end). Remove class="post__body" to drop it. -->
+    <div class="post__body">
     <section class="post__section">
       <h2>The Idea</h2>
       <p class="post__lede">When I first started at Seattle Central, I knew I wanted to be involved on campus, and I figured I would join a STEM club or the SWE branch. When I found out there wasn’t one, I knew what I had to do. </p>
@@ -75,8 +77,8 @@
       </figure>
       <div class="post__beside">   <!-- keeps the text and the photo under it together, beside the poster -->
         <p>We spent a few days holed up in the library to define the vision of the club and brainstorm possible events. I knew I wanted to create a space for growth and to help people get internships. At the same time, I wanted a club that would encourage people to make friends and hang out outside of meetings. We decided on a mix of events that would combine the two, with both serious presentation-style seminars and fun competitive events. </p>
-        <figure class="post__figure post__figure--under post__figure--small">
-          <div class="post__img" role="img" aria-label="An SSE networking seminar on campus" style="--img: url('images/sse-1.jpg')"></div>
+        <figure class="post__figure post__figure--under post__figure--logo">
+          <div class="post__img post__img--square" role="img" aria-label="The SSE logo: Society of Student Engineers in an orange ring around the letters SSE, on navy blue" style="--img: url('images/sse-logo.jpg')"></div>
         </figure>
       </div>
     </section>
@@ -181,7 +183,6 @@
           <button class="slides__btn" type="button" data-next aria-label="Next photo">&rarr;</button>
         </div>
       </div>
-      </div>
     </section>
 
     <section class="post__section">
@@ -234,7 +235,7 @@
       <!-- Suggested photo: the graffiti-covered area on campus -->
       <figure class="post__figure post__figure--left post__figure--xl">
         <div class="post__img" role="img" aria-label="Describe photo 12" style="--img: url('images/sse-12.jpg')"></div>
-        <figcaption class="post__caption">Caption for photo 12.</figcaption>
+        <figcaption class="post__caption">Sascha explaining one of his ideas to his group.</figcaption>
       </figure>
       <p>Arguably the event that took the most planning, the hack-a-thon event ended up being one of my personal favorites. I had become friends with Sascha, the president of the sustainability club, and I wanted to expand our club’s reach. We put together a plan that incorporated problem solving, giving back to our campus, and public speaking. The hack-a-thon was born. </p>
       <p>We gathered a group of about 30 students and presented them with an issue on campus that we found: a fenced-off outdoor area that was covered in graffiti. We then put them into groups of 2–4 and had them come up with ideas to refab the area in a way that would be beneficial to students. After touring the area, they had three hours to come up with a plan, create a visual guide, and prepare a presentation for the larger group. </p>
@@ -251,10 +252,8 @@
 
     <section class="post__section">
       <h3>Pursuing Medicine Seminar</h3>
-      <!-- Suggested photo: Victoria Lam presenting -->
-      <figure class="post__figure post__figure--right post__figure--small">
-        <div class="post__img" role="img" aria-label="Describe photo 14" style="--img: url('images/sse-14.jpg')"></div>
-        <figcaption class="post__caption">Caption for photo 14.</figcaption>
+      <figure class="post__figure post__figure--left post__figure--small">
+        <div class="post__img" role="img" aria-label="Event poster: SSE Presents Pursuing Medicine, Wednesday, March 4th, with Victoria Lam, PharmD, with her photo and the SSE logo" style="--img: url('images/sse-medicine.jpg'); aspect-ratio: 1179 / 1163;"></div>
       </figure>
       <p>Guest speaker Victoria Lam gave SSE the rundown of her journey to becoming a pharmacist. Topics included applying to med school, her day-to-day, and the experience of being a woman in STEM. </p>
     </section>
@@ -266,18 +265,28 @@
 
     <section class="post__section">
       <h3>Civil and Infrastructure Engineering Seminar</h3>
+      <figure class="post__figure post__figure--right post__figure--small">
+        <div class="post__img" role="img" aria-label="Event poster: SSE Presents Civil and Infrastructure Engineering, Tuesday, May 12th, with Romulos P. Ragudos, with his photo and the SSE logo" style="--img: url('images/sse-14.jpg'); aspect-ratio: 1179 / 1163;"></div>
+        <figcaption class="post__caption">I got pretty good at making these seminar announcement infographics.</figcaption>
+      </figure>
       <p>Guest speaker Romulos P. Ragudos spoke about his experience as a civil engineer, in both the private and public sectors. As an active member of the American Society of Civil Engineers (ASCE), he loves to give back to students and we were delighted to have him! </p>
     </section>
 
     <section class="post__section">
       <h3>Marshmallow Launcher Competition</h3>
-      <!-- Suggested photo: a marshmallow launcher -->
-      <figure class="post__figure post__figure--left">
-        <div class="post__img" role="img" aria-label="Describe photo 15" style="--img: url('images/sse-15.jpg')"></div>
-        <figcaption class="post__caption">Caption for photo 15.</figcaption>
-      </figure>
       <p>Our final event of the year was a fun one. We brought back the marshmallows in another building competition. This time the goal was to launch them as far as possible. We used Popsicle sticks, rubber bands, and tape, and measured how far each person’s launcher flung the little treat. The winner (as per tradition) got the bag of extra marshmallows and bragging rights, of course. </p>
+      <!-- Two photos side by side, the same height; each keeps its whole shape -->
+      <div class="post__pair">
+        <figure style="flex-grow: 1.778;">
+          <div class="post__img" role="img" aria-label="The winner, Lorenzo, holding his launcher in front of a whiteboard reading SSE's Catapult Launch, winning distance 16.3 feet" style="--img: url('images/sse-15.jpg'); aspect-ratio: 1179 / 663;"></div>
+          <figcaption class="post__caption">Lorenzo, our winner!</figcaption>
+        </figure>
+        <figure style="flex-grow: .760;">
+          <div class="post__img" role="img" aria-label="Club members at long tables building launchers from Popsicle sticks and rubber bands, with snacks on the table" style="--img: url('images/sse-15b.jpg'); aspect-ratio: 1179 / 1551;"></div>
+        </figure>
+      </div>
     </section>
+    </div>
 
     <!-- Previous / Next links -->
     <nav class="detail__pager" aria-label="More in Projects">
