@@ -11,12 +11,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+
+  <!-- Tab icon: the tomato -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ============ HEADER / NAV (dark text because this page has a light background) ============ -->
-  <header class="site-header site-header--dark">
+  <header class="site-header site-header--split">
     <a class="site-header__brand" href="index.html">Lucia Martin, Digitalized</a>
     <nav aria-label="Main">
       <ul>
@@ -32,13 +37,19 @@
 
     <!-- ============ IN SUMMA ============ -->
     <!-- To change the photo: put it in the images folder and edit the file name below. -->
-    <section class="summa">
+    <section class="summa summa--split">
+      <!-- Mirrored background behind the right side (decoration only).
+           about-mirror.jpg is the About photo with the person removed, so only the blue light shows.
+           If you change the About photo, this image needs to be remade to match. -->
+      <div class="summa__mirror" aria-hidden="true" style="--img: url('images/about-mirror.jpg')"></div>
       <div class="summa__text">
-        <h1></h1>
-       <div class="summa__text">
-  <p class="letter__date">Friday, November 20th.<br>2:32 pm</p>
+        <!-- Title on the left, the letter's date on the right -->
+        <div class="summa__heading">
+          <h1>Hi, I&rsquo;m Lucy.</h1>
+          <p class="letter__date">Friday, November 20th.<br>2:32 pm</p>
+        </div>
+       <div class="summa__text letter">
 
-  <p>Hi.</p>
 
  <p>I am from Las Vegas, Nevada. I love to connect people and build things. And when I moved to Seattle, I had two goals:
 </p>
@@ -75,10 +86,12 @@
 
       <figure class="summa__media">
   <div class="photo summa__photo" role="img" aria-label="Portrait of Lucia" style="--img: url('images/about.jpg')"></div>
-  <audio class="summa__audio" controls preload="metadata">
+<!-- AUDIO PLAYER: hidden for now. To bring it back, add audio/intro.mp3 and remove the comment marks around it.
+    <audio class="summa__audio" controls preload="metadata">
     <source src="audio/intro.mp3" type="audio/mpeg">
     Your browser can't play this audio.
   </audio>
+  -->
   <!--<figcaption class="summa__caption">Hear it from the source ^ </figcaption> -->
 
   <!-- Inside the photo block, after the </figcaption> line (computers) -->

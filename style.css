@@ -8,13 +8,12 @@
 :root {
   --black: #2b1400;
   --white: #fff6f0;
-  --paper: #ff8753;        /* light grey-lavender background */
+  --paper: #fa8f61;        /* light grey-lavender background */
   --grey: #95e4dc;
+  --mint-pastel: #a0cfff;  /* soft pastel mint: the letter card on the About page */
   --blue: #007872;         /* outline buttons */
   --link-blue: #072e3a;    /* big email link in the footer */
   --clear-white: #f9f9f975;
-  --brown: #edb892;        /* chocolate: email sign-up background */
-  --caramel: #321b04;      /* light brown: email sign-up text */
   --gutter: clamp(1.25rem, 4vw, 6.5rem);   /* left/right page margin */
 
   --font-display: "Archivo", "Arial Black", Impact, sans-serif;
@@ -306,15 +305,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .featured   { padding-left: var(--gutter); }
 .newsletter { padding-right: var(--gutter); }
 
-/* RIGHT HALF: chocolate with caramel text (change --brown / --caramel in the variables at the top).
+/* RIGHT HALF: mint background with dark-blue text.
    One column, centered in the middle of the rectangle both ways. */
 .newsletter {
   display: flex;
   flex-direction: column;
   align-items: center;       /* centered left-to-right */
   justify-content: center;   /* centered top-to-bottom */
-  background: var(--brown);
-  color: var(--caramel);
+  background: var(--grey);      /* mint (the --grey variable at the top) */
+  color: var(--link-blue);
 }
 /* The column itself. Everything inside shares its left edge. Change 30rem to make it wider. */
 .newsletter__inner { width: 100%; max-width: 30rem; }
@@ -358,17 +357,17 @@ ul { margin: 0; padding: 0; list-style: none; }
 .signup input {
   width: 100%;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--caramel);
+  border: 2px solid var(--link-blue);
   border-radius: 0;
-  background: var(--caramel);   /* caramel boxes */
-  color: var(--brown);          /* chocolate typing */
+  background: transparent;      /* see-through boxes with a dark-blue outline */
+  color: var(--link-blue);      /* dark-blue typing */
   font: inherit;
 }
-.signup input::placeholder { color: #7a5230; }
+.signup input::placeholder { color: rgba(7, 46, 58, .55); }
 
-/* "Add me" button: chocolate with a caramel outline; fills with caramel on hover */
-.newsletter .btn--solid { background: var(--brown); border-color: var(--caramel); color: var(--caramel); }
-.newsletter .btn--solid:hover { background: var(--caramel); color: var(--brown); }
+/* "Add me" button: solid dark blue with cream text; turns teal on hover */
+.newsletter .btn--solid { background: var(--link-blue); color: var(--white); }
+.newsletter .btn--solid:hover { background: var(--blue); }
 
 /* LEFT HALF: dark blue with white text, same as the "What you'll find here" section */
 .featured { background: var(--link-blue); color: var(--white); }
@@ -498,11 +497,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--black);
 }
 
-/* .summa h1 {
-  margin-bottom: 2rem;
-  padding-top: clamp(1rem, 2vw, 2rem);
-  font-size: clamp(2.5rem, 5.3vw, 5.5rem); 
-}*/
+/* "Hi, I'm Lucy." title above the letter */
+.summa h1 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(2.5rem, 5.3vw, 5.5rem);
+  font-weight: 800;
+  font-stretch: 62%;   /* tall and narrow, same as the home page mailing list title */
+  line-height: .95;
+}
 
 .summa__text { max-width: 60rem; font-weight: 300; }
 /* Letter text: black body, blue links (the "blue" from the variables at the top) */
@@ -512,6 +514,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* The letter sits on a pastel mint card (the --mint-pastel variable at the top).
+   A cool, soft mint balances the warm orange page and picks up the blue in the photo. */
+.letter {
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  background: var(--mint-pastel);
+}
+.letter > :last-child { margin-bottom: 0; }
+
 /* Letter details */
 .summa__text .letter__date { text-align: right; margin-bottom: 2rem; }
 .summa__text .letter__note { margin-top: 3rem; }
@@ -1240,3 +1250,117 @@ ul { margin: 0; padding: 0; list-style: none; }
 .playlist__placeholder { display: grid; place-items: center; height: 100%; color: #aaa; font-size: .95rem; }
 /* Small, discreet caption (same as the other pages) */
 .playlist__caption { margin: .7rem 0 0; font-size: .85rem; line-height: 1.4; color: #6b6b70; }
+
+
+/* ---------- 9m. ABOUT PAGE: SPLIT SCREEN ----------
+   Photo fills the left half and stays put while the letter scrolls on the right.
+   A flipped copy of the photo fills the right half, so the photo seems to stretch across the
+   whole screen, and the letter sits in a white box on top. Glowing blue title from the photo. */
+.summa--split {
+  --about-blue: #0b1f9a;
+  --about-orange: #ff9a4d;
+  --about-glow: #1a3be0;   /* the bright electric blue glowing in the photo */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+  padding: 0;
+  background: var(--white);
+  color: var(--black);
+}
+
+/* Everything shares one row: photo in the left column; mirrored photo + white text box in the right */
+.summa--split .summa__media  { grid-column: 1; grid-row: 1; }
+.summa--split .summa__mirror { grid-column: 2; grid-row: 1; }
+.summa--split > .summa__text { grid-column: 2; grid-row: 1; }
+
+/* RIGHT BACKGROUND: the same photo, flipped, also staying in place.
+   Same size and crop as the real photo, so the middle line works like a mirror
+   and the photo seems to stretch across the whole screen. */
+.summa__mirror {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  background-image: var(--img, none);
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  transform: scaleX(-1);
+}
+
+/* LEFT: the photo, full height, stays in place */
+.summa--split .summa__media {
+  order: -1;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  max-width: none;
+  margin: 0;
+}
+.summa--split .summa__photo { width: 100%; height: 100%; aspect-ratio: auto; background-position: center 30%; }
+.summa--split .summa__next--photo { display: none; }
+.summa--split .summa__next--end { display: block; margin-top: 2rem; }
+
+/* RIGHT: a white box (title + date, then the letter) floating on the mirrored photo */
+.summa--split > .summa__text {
+  position: relative;
+  z-index: 1;
+  max-width: 44rem;
+  /* The left margin is negative, so the box reaches a little past the middle line
+     (over the plain blue at the photo's right edge), making room for the date beside the title */
+  margin: clamp(6.5rem, 10vw, 8.5rem) clamp(1.5rem, 4vw, 4rem) clamp(3rem, 6vw, 5rem) calc(-1 * clamp(1rem, 3vw, 3rem));
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  background: var(--white);
+  color: var(--black);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
+}
+
+/* Title on the left, date on the right, sitting on the same line */
+.summa__heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .5rem 1.5rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+.summa--split .summa__heading h1 {
+  margin: 0;
+  color: var(--about-glow);
+  font-size: clamp(2.5rem, 4.6vw, 5.25rem);
+}
+.summa--split .summa__heading .letter__date {
+  margin: 0;
+  padding-bottom: .35rem;
+  text-align: right;
+  font-weight: 500;
+  color: var(--black);
+  opacity: .75;
+}
+
+/* The letter: sits right on the white page (no card) */
+.summa--split .letter {
+  max-width: 36rem;
+  padding: 0;
+  background: none;
+  color: var(--black);
+}
+.summa--split .letter a { color: var(--about-blue); }
+
+/* "See my projects" button: same color as the footer (--paper), dark text */
+.summa--split a.btn--solid { background: var(--paper); color: var(--black); }
+.summa--split a.btn--solid:hover { background: var(--about-glow); color: var(--white); }
+
+/* Header: the site name is the footer's orange (--paper); cream links over the mirrored photo */
+.site-header--split { color: var(--white); }
+.site-header--split .site-header__brand { color: var(--paper); }
+
+/* Phones and tablets: photo on top (not sticky), letter below */
+@media (max-width: 800px) {
+  .summa--split { grid-template-columns: minmax(0, 1fr); }
+  .summa--split .summa__media { grid-row: 1; position: relative; height: 75vh; height: 75svh; }
+  .summa--split .summa__mirror { display: none; }
+  .summa--split > .summa__text { grid-column: 1; grid-row: 2; max-width: none; margin: 0; box-shadow: none; }
+  .site-header--split { color: var(--white); }   /* on phones the whole header sits over the photo */
+}
