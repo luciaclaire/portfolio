@@ -32,47 +32,101 @@
     </nav>
   </header>
 
-    <main id="main" class="detail">
-    <a class="detail__back" href="projects.html">&larr; Back to Projects</a>
+  <main id="main" class="post post--small-photos">
+    <a class="post__back" href="projects.html">&larr; Back to Projects</a>
 
-    <p class="detail__date">5/28/19</p>
+    <p class="post__byline">By Lucia Martin &middot; 12.16.26</p>
     <h1>12 months, 12 1/2 marathons</h1>
 
-    <!-- ===== 1. WIDE PHOTO ===== -->
-    <figure class="pg-photo">
-      <div class="pg-photo__image pg-photo__image--wide" role="img" aria-label="Describe the photo" style="--img: url('images/half-marathons-1.jpg')"></div>
-      <figcaption class="pg-photo__caption">Caption for the wide photo.</figcaption>
-    </figure>
+    <!-- The light mint panel behind the story, with the dashed teal outline (same as the SSE page) -->
+    <div class="post__body">
 
-    <!-- ===== 2. INTRO PARAGRAPH (full width) ===== -->
-    <div class="pg-text">
-      <p>Intro text here. It runs the full width of the page.</p>
-    </div>
+    <!-- ===== OPENING ===== -->
+    <section class="post__section">
+      <!-- Running photo on the right; the opening paragraphs wrap around it -->
+      <figure class="post__figure post__figure--right post__figure--large">
+        <div class="post__img" role="img" aria-label="Lucia mid-race in a black jacket and cap, bib number 2603, fist raised, with spectators behind the barrier" style="--img: url('images/half-marathons.jpg'); aspect-ratio: 806 / 932;"></div>
+        <figcaption class="post__caption"><strong>Seattle Marathon</strong>, <strong>June 21, 2025</strong>.</figcaption>
+      </figure>
+      <p class="post__lede">I was not a runner at all when I was 18. At 19, I ran a lot. And that turned into a lot a lot.</p>
+      <p>Running has always been hard for me, and before I began running as an adult, it felt out of reach and idealistic.</p>
+      <p>I found an example of this in my journal. It was an entry from before I moved away from Las Vegas, when I was figuring out where to go for college and what to do with my life.</p>
+      <p>I wrote about everything I wanted. At the time, the list seemed fantastical. On it were things like “I want to go to school for free,” and “I want to get a perfect score on my GMAT,” and “I want to jump off a pier and run a half marathon and read under cherry blossoms.” (If you know anything about desert landscaping, you know this is the most out-of-reach item on my list.)</p>
+    </section>
 
-    <!-- ===== 3. TWO COLUMNS OF TEXT ===== -->
-    <div class="pg-cols">
-      <div class="pg-text">
-        <p>Left column text.</p>
+    <!-- ===== THE LIST ===== (small gap below, so the next paragraph follows right on) -->
+    <section class="post__section" style="margin-bottom: 1.25rem;">
+      <p>Then, the craziest thing happened. I got to Seattle, and things on this list began checking themselves off.</p>
+
+      <!-- Checklist on the left, skeptical face right beside it (stays side by side on phones too) -->
+      <div class="checklist-row">
+        <!-- The journal list. The last item is left unchecked on purpose. -->
+        <ul class="checklist" aria-label="Things from my journal list">
+          <li class="checklist__item checklist__item--done">Go to school for free</li>
+          <li class="checklist__item checklist__item--done">Get promoted</li>
+          <li class="checklist__item checklist__item--done">Jump off a pier</li>
+          <li class="checklist__item checklist__item--done">Learn how to row</li>
+          <li class="checklist__item checklist__item--done">Read under cherry blossoms</li>
+          <!-- Easter egg: viewers can click this one to check it off (it gets big and bold). Click again to undo. -->
+          <li class="checklist__item checklist__item--egg"><button class="checklist__egg" type="button" aria-pressed="false">Run a half marathon</button></li>
+        </ul>
+        <figure class="checklist-row__figure">
+          <div class="post__img post__img--square" role="img" aria-label="A skeptical yellow emoji face with one eyebrow raised" style="--img: url('images/half-marathons-skeptical-square.jpg')"></div>
+          <figcaption class="post__caption">The ‘unachievable’ becoming... day-to-day?</figcaption>
+        </figure>
       </div>
-      <div class="pg-text">
-        <p>Right column text.</p>
-      </div>
-    </div>
 
-    <!-- ===== 4. ROW OF THREE PHOTOS ===== -->
-    <div class="pg-row">
-      <figure class="pg-photo">
-        <div class="pg-photo__image" role="img" aria-label="Describe photo 2" style="--img: url('images/half-marathons-2.jpg')"></div>
-        <figcaption class="pg-photo__caption">Caption for photo 2.</figcaption>
+    </section>
+
+    <!-- ===== THE FIRST RACE, MOVING IN SILENCE, THE SLOW PART (one section, so the text wraps around both photos) ===== -->
+    <section class="post__section">
+      <p>And I got a nasty little bug in my head telling me to start training for a half marathon on my birthday.</p>
+      <p>So I did, and I finished first in my age group on <strong>San Juan Island</strong> on <strong>May 10th, 2025</strong>.</p>
+      <!-- San Juan Island: a wide panorama, so it gets the full width of the text -->
+      <figure class="post__figure post__figure--full" style="margin-bottom: 1.75rem;">
+        <div class="post__img" role="img" aria-label="A long line of runners gathered at the start on San Juan Island, between a grassy shoreline scattered with driftwood and tall grass in the foreground, with grey water behind" style="--img: url('images/half-marathons-2.jpg'); aspect-ratio: 1600 / 795;"></div>
+        <figcaption class="post__caption"><strong>San Juan Island</strong>, <strong>May 10th, 2025</strong>.</figcaption>
       </figure>
-      <figure class="pg-photo">
-        <div class="pg-photo__image" role="img" aria-label="Describe photo 3" style="--img: url('images/half-marathons-3.jpg')"></div>
-        <figcaption class="pg-photo__caption">Caption for photo 3.</figcaption>
+      <p>But why stop there?</p>
+      <p>I figured, if I’m in shape for it, why <em>not</em> keep going?</p>
+
+      <!-- The 0.5 pic with the medal -->
+      <figure class="post__figure post__figure--right post__figure--small">
+        <div class="post__img post__img--tall" role="img" aria-label="Extreme close-up 0.5 selfie of Lucia’s face after the race, holding up a teal FINISHER medal" style="--img: url('images/half-marathons-3.jpg')"></div>
+        <figcaption class="post__caption">The 0.5 pic that went to the family group chat.</figcaption>
       </figure>
-      <figure class="pg-photo">
-        <div class="pg-photo__image" role="img" aria-label="Describe photo 4" style="--img: url('images/half-marathons-4.jpg')"></div>
-        <figcaption class="pg-photo__caption">Caption for photo 4.</figcaption>
-      </figure>
+      <p>I signed up for the <strong>Seattle Half Marathon</strong> in <strong>June</strong> and didn’t tell anyone. Post-race, my family group chat got a 0.5 pic of me and the medal.</p>
+      <p class="post__hashtag">#movinginsilence 🔥🔥🔥</p>
+
+      <p>Three races and three months in, I started to tell people about my goal of 12 in 12. I was getting faster and stronger, and I was loving it. While I was training, I realized there weren’t going to be any short-term results. One run to the next, I wasn’t getting much faster or more endurance. But the slow progress taught me more than any kind of immediate improvement could have.</p>
+
+      <!-- ROW OF THREE PHOTOS (4:3), each with its own caption -->
+      <div class="post__trio">
+        <figure>
+          <!-- Cropped from IMG_8526.HEIC to the top half of the two of us -->
+          <div class="post__img" role="img" aria-label="Lucia flexing, face painted, wearing a race medal and bib, with an arm around a younger companion holding up a Rock ’n’ Roll Las Vegas shirt, on the lit-up Las Vegas Strip at night" style="--img: url('images/half-marathons-5.jpg')"></div>
+          <figcaption class="post__caption"><strong>Las Vegas Rock ’n’ Roll Half Marathon</strong>, <strong>February 22nd, 2026</strong>.</figcaption>
+        </figure>
+        <figure>
+          <div class="post__img" role="img" aria-label="Lucia with eleven family members in matching maroon race shirts with orange flowers, wearing medals and bibs, in front of desert mountains and a lake" style="--img: url('images/half-marathons-4.jpg')"></div>
+          <figcaption class="post__caption"><strong>Las Vegas Turkey Trot</strong>, <strong>November 27th, 2025</strong>.</figcaption>
+        </figure>
+        <figure>
+          <!-- Cropped from IMG_4003.JPG, centered on Lucia (green leggings) -->
+          <div class="post__img" role="img" aria-label="Lucia running through the snow in olive-green leggings, a black jacket and a pink headband, bib number 98, beside another runner in blue, with a river and snowy trees behind" style="--img: url('images/half-marathons-6.jpg')"></div>
+          <figcaption class="post__caption"><strong>Run the Green Half Marathon</strong>, <strong>March 14th, 2026</strong>.</figcaption>
+        </figure>
+      </div>
+
+      <p>Now, I have 13 long-distance races under my belt. I may not run as intensively anymore, but one thing that has stuck with me is the way I train and study now reflects the year of practicing delayed gratification and long-term goal setting.</p>
+    </section>
+
+    <!-- ===== THE END ===== -->
+    <section class="post__section">
+      <p>So, moral of the story is.</p>
+      <p>Want to do something? <u>Freaking do it.</u></p>
+    </section>
+
     </div>
 
     <!-- Previous / Next links -->
@@ -81,12 +135,23 @@
         <span class="detail__pager-label">&larr;</span>
         <span class="detail__pager-title">SSE</span>
       </a>
-      <a class="detail__pager-link detail__pager-link--next" href="tremolo.html">
+      <a class="detail__pager-link detail__pager-link--next" href="coming-soon.html">
         <span class="detail__pager-label">&rarr;</span>
         <span class="detail__pager-title">tremolo</span>
       </a>
     </nav>
   </main>
+
+  <!-- Easter egg: clicking "Run a half marathon" checks it off -->
+  <script>
+    document.querySelectorAll('.checklist__egg').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', on);
+        btn.parentElement.classList.toggle('is-checked', on);
+      });
+    });
+  </script>
 
   <footer class="site-footer">
     <p class="site-footer__name">Lucia Martin, Digitalized</p>

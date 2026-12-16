@@ -1097,6 +1097,16 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin: 0 0 .9rem;
 }
 .post h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); }
+/* Section titles (The Idea, Our Meetings, What I Learned...): the tall, narrow font from the
+   home page's Featured project title */
+.post h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: .95;
+}
 .post h3 { font-size: clamp(1.2rem, 2vw, 1.4rem); }
 
 /* Subheadings: same wide, heavy headline style as the rest of the site */
@@ -1159,6 +1169,105 @@ ul { margin: 0; padding: 0; list-style: none; }
   text-transform: uppercase;
 }
 
+/* ---------- 12 in 12 page (half-marathons.html) ---------- */
+/* The journal list: simple teal checkboxes; the last item is left unchecked */
+.checklist { margin: 1.5rem 0 0; }
+.checklist__item {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: .55rem;
+  line-height: 1.6;
+}
+.checklist__item::before {           /* the box */
+  content: "";
+  position: absolute;
+  left: 0; top: .3rem;
+  width: 1.05rem; height: 1.05rem;
+  border: 1.5px solid var(--blue);
+}
+.checklist__item--done::after {      /* the check mark (done items only) */
+  content: "";
+  position: absolute;
+  left: .36rem; top: .42rem;
+  width: .32rem; height: .62rem;
+  border: solid var(--blue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Checklist with the skeptical face right beside it */
+.checklist-row { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 5vw, 4rem); margin: 1.5rem 0 0; }   /* both centered together; change the gap to space them out */
+.checklist-row .checklist { margin: 0; }
+.checklist-row__figure { flex: 0 0 min(42%, 15.5rem); margin: 0; }   /* size: change 15.5rem */
+.checklist-row__figure .post__img { outline: 2px dashed var(--blue); outline-offset: -8px; }   /* same dashed teal line as the panel */
+
+/* Easter egg: "Run a half marathon" can be clicked to check it off; it grows and turns bold */
+.checklist__item--egg { transition: font-size .35s cubic-bezier(.34, 1.56, .64, 1); }   /* a little bounce */
+.checklist__egg {
+  margin: 0 0 0 -2em;           /* stretch over the box too, so clicking the box works */
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* clicks on the box go through to the button underneath */
+.checklist__item--egg::before,
+.checklist__item--egg::after { pointer-events: none; }
+.checklist__egg { position: relative; display: inline-block; }
+.checklist__egg:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+/* box and check mark sized in em, so they grow along with the text */
+.checklist__item--egg::before { width: 1.05em; height: 1.05em; top: .28em; }
+.checklist__item--egg { padding-left: 2em; }
+.checklist__item--egg.is-checked { font-size: 1.6em; font-weight: 800; }
+.checklist__item--egg.is-checked::after {
+  content: "";
+  position: absolute;
+  left: .36em; top: .4em;
+  width: .32em; height: .62em;
+  border: solid var(--blue);
+  border-width: 0 .13em .13em 0;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) { .checklist__item--egg { transition: none; } }
+
+/* Photo placeholders: a white box with a dashed teal outline and a label, until the real photo goes in */
+.post__img--placeholder {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--white);
+  outline: 2px dashed var(--blue);
+  outline-offset: -8px;
+  color: var(--blue);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Three 4:3 photos in a row, each with its own caption (stacked on phones so captions stay readable) */
+.post__trio { clear: both; display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: clamp(.5rem, 1.5vw, 1rem); margin: 1.75rem 0 1.5rem; }
+.post__trio figure { margin: 0; }
+/* Phones, on the 12 months page (main has class="post--small-photos"): photos stay small.
+   Side photos keep floating beside the text instead of going full width,
+   and the row of three stays a row, with smaller captions. */
+@media (max-width: 700px) {
+  .post--small-photos .post__figure--left,
+  .post--small-photos .post__figure--right { float: left; width: 46%; margin: .35rem 1rem .75rem 0; }
+  .post--small-photos .post__figure--right { float: right; margin: .35rem 0 .75rem 1rem; }
+  .post--small-photos .post__figure--small { width: 40%; }
+  .post--small-photos .post__figure--full { margin: 1.25rem 0; }
+  .post--small-photos .post__caption { font-size: .72rem; }
+  .post--small-photos .post__trio { gap: .5rem; }
+}
+
+/* #movinginsilence */
+.post__section .post__hashtag { font-weight: 600; color: var(--blue); }
+
 /* Slideshow */
 .slides { margin-top: 1.75rem; }
 .slides__track {
@@ -1189,6 +1298,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .slides__btn:hover { background: var(--black); color: var(--white); }
 .slides__pdf { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
+
+/* Small caption-style label above a carousel ("A few examples:") */
+.slides__label { margin: 1.75rem 0 .5rem; text-align: center; }
+.slides__label + .slides { margin-top: 0; }
 
 /* Email carousel (Background Buzz): one email per slide, scrollable inside its frame, subject line as caption */
 .slides--emails .slides__track { gap: 1rem; background: none; }
@@ -1444,8 +1557,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .soon {
   display: grid;
   place-items: center;
-  min-height: 85vh;
-  min-height: 85svh;
+  min-height: 100vh;   /* full screen: the footer starts just below the fold */
+  min-height: 100svh;
   padding: clamp(7rem, 12vw, 9rem) var(--gutter) clamp(3rem, 6vw, 5rem);
   background: var(--grey);          /* mint, like the home page mailing list */
   color: var(--link-blue);
@@ -1503,12 +1616,16 @@ ul { margin: 0; padding: 0; list-style: none; }
   max-width: 57rem;                                  /* the 52rem text column plus room on each side */
   padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2.5rem);
   background: var(--panel-color);
+  outline: 2px dashed var(--blue);   /* short-dash line in the site's dark teal. Change 2px for a thicker/thinner line */
+  outline-offset: -10px;              /* pulls the line inside the panel edge: more negative = further in */
 }
 .post__body > .post__section:last-child { margin-bottom: 0; }
 /* The same mint behind the top photo and its caption */
 .post > .post__hero {
   background: var(--mint-light);
   padding: clamp(1rem, 2.5vw, 2rem);
+  outline: 2px dashed var(--blue);   /* same dashed line as the story panel */
+  outline-offset: -10px;
 }
 
 /* ---------- TEST LAYOUT for the SSE page (sse-test.html only: everything is scoped to .post--mag) ----------
