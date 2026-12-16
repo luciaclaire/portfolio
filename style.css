@@ -7,8 +7,8 @@
 /* ---------- 1. VARIABLES (change colors and spacing here) ---------- */
 :root {
   --black: #2b1400;
-  --white: #ffffff;
-  --paper: #fa8f61;        /* light grey-lavender background */
+  --white: #ffeed8;
+  --paper: #f8cebc;        /* light grey-lavender background */
   --grey: #95e4dc;
   --mint-pastel: #a0cfff;  /* soft pastel mint: the letter card on the About page */
   --mint-light: #e1fbf0;   /* very light mint: the letter box on the About page */
@@ -1116,6 +1116,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .post__figure--left  { float: left;  margin-right: clamp(1.25rem, 3vw, 2rem); }
 .post__figure--right { float: right; margin-left:  clamp(1.25rem, 3vw, 2rem); }
 .post__figure--small { width: min(49.4%, 18.2rem); }
+.post__figure--center { clear: both; margin: 1.75rem auto 0; }   /* centred under the text, nothing wraps around it */
+/* A block of text that sits beside a floated photo; a photo inside it (--under) is centred under that text */
+.post__beside { display: flow-root; }
+.post__figure--full { clear: both; width: 100%; margin: 1.75rem 0 0; }   /* a big photo the full width of the text */
+.post__figure--clear { clear: both; margin-top: 1.25rem; }   /* starts below any photo above it */
+.post__figure--under { margin: 1.5rem auto 0; }
+/* Bigger photos for sections with lots of text, so the words wrap neatly around them
+   instead of leaving a few stray lines underneath */
+.post__figure--large { width: min(60%, 28rem); }
+.post__figure--xl    { width: min(62%, 31.25rem); }
 .post__img {
   width: 100%;
   aspect-ratio: 4 / 3;                       /* 3 / 4 = tall photo, 1 / 1 = square */
@@ -1126,6 +1136,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .post__img--tall   { aspect-ratio: 3 / 4; }
 .post__img--square { aspect-ratio: 1 / 1; }
+.post__img--squarish { aspect-ratio: 10 / 9; }   /* a little taller than the usual 4:3 */
 .post__img--wide   { aspect-ratio: 16 / 9; }
 
 .post__caption { margin: .6rem 0 0; font-size: .85rem; line-height: 1.4; color: #6b6b70; }
@@ -1178,6 +1189,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 .slides__btn:hover { background: var(--black); color: var(--white); }
 .slides__pdf { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
 
+/* Photo carousel (Free Headshots): a filmstrip; every photo is the same height and keeps its shape */
+.slides__track { position: relative; }   /* lets the arrows measure where each slide starts */
+.slides--photos { clear: both; }
+.slides--photos .slides__track { gap: clamp(.6rem, 1.5vw, 1rem); background: none; }
+.slides__photo {
+  flex: 0 0 auto;
+  display: block;
+  height: clamp(14rem, 32vw, 22rem);   /* photo height: change this to make the strip taller or shorter */
+  width: auto;
+  max-width: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+
 /* Video */
 .post__video-frame { aspect-ratio: 16 / 9; background: #111; }
 .post__video-frame iframe,
@@ -1188,7 +1214,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Phones: photos go full width between paragraphs */
 @media (max-width: 700px) {
   .post__figure,
-  .post__figure--small { float: none; width: 100%; margin: 1.25rem 0; }
+  .post__figure--small,
+  .post__figure--large,
+  .post__figure--xl { float: none; width: 100%; margin: 1.25rem 0; }
   .post__lede::first-letter { font-size: 3.6rem; }
 }
 
@@ -1399,3 +1427,20 @@ ul { margin: 0; padding: 0; list-style: none; }
 .soon .btn--outline { min-width: 0; border-color: var(--link-blue); color: var(--link-blue); }
 .soon .btn--outline:hover { background: var(--link-blue); color: var(--white); }
 
+/* Instagram reels (SSE page): three tall phone-shaped videos side by side; they stack on phones */
+.post__video--insta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: clamp(.75rem, 2vw, 1.25rem);
+  align-items: start;
+}
+.post__video--insta .instagram-media {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 22rem !important;
+  margin: 0 auto !important;
+}
+.post__video--insta blockquote { margin: 0; padding: 1.5rem; text-align: center; background: var(--mint-light); }
+/* A single reel floated beside the text, like a photo */
+.post__figure--insta .instagram-media { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+.post__figure--insta blockquote { margin: 0; padding: 1.5rem; text-align: center; background: var(--mint-light); }
