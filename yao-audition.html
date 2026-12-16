@@ -53,9 +53,10 @@
     <section class="yao" aria-label="Audition videos">
       <div class="yao__player">
         <iframe id="yao-player"
-                src="https://www.youtube-nocookie.com/embed/1TBwhIvuGRc?list=PLcy4gdN_vzTjiG1N01l3Hfnlf83SMf6xm&amp;rel=0"
+                src="https://www.youtube.com/embed/1TBwhIvuGRc?list=PLcy4gdN_vzTjiG1N01l3Hfnlf83SMf6xm&amp;rel=0"
                 title="YAO Audition videos" loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen></iframe>
       </div>
 
@@ -114,7 +115,7 @@
         tracks.forEach(function (track) {
           track.addEventListener('click', function (e) {
             e.preventDefault();
-            player.src = 'https://www.youtube-nocookie.com/embed/' + track.dataset.video +
+            player.src = 'https://www.youtube.com/embed/' + track.dataset.video +
                          '?list=PLcy4gdN_vzTjiG1N01l3Hfnlf83SMf6xm&index=' + track.dataset.index + '&rel=0&autoplay=1';
             tracks.forEach(function (t) { t.removeAttribute('aria-current'); });
             track.setAttribute('aria-current', 'true');
