@@ -101,7 +101,7 @@
       <!-- Suggested photo: the first meeting, bagels and coffee -->
       <figure class="post__figure post__figure--left post__figure--small">
         <div class="post__img" role="img" aria-label="Describe photo 6" style="--img: url('images/sse-6.jpg')"></div>
-        <figcaption class="post__caption">Caption for photo 6.</figcaption>
+        <figcaption class="post__caption">Original gangsters.</figcaption>
       </figure>
       <p>We set our first meeting to take place in the science and math building. We brought bagels, cream cheese, coffee, and good vibes. And about 15 people showed up! This was huge for us. We gave our prepared presentation about our vision for the club, and everyone was very warm to the idea. </p>
     </section>
@@ -118,27 +118,69 @@
       <p>Behind the scenes, I kept our club body interested by sending email updates about club or school happenings. A couple of times, teachers reached out to me asking me to promote other STEM events, seminars, and networking functions. To me, writing these blog-style emails was fun and helped me find my copywriting voice. </p>
 
       <!-- =====================================================================
-           SLIDESHOW of the email updates (one image per PDF page).
-           Save each page as images/sse-buzz-1.jpg, sse-buzz-2.jpg, and so on.
-           To add a page: copy one <div class="slides__page" ...></div> line and
-           change the number (and the "of 5" in aria-label to the new total).
+           EMAIL CAROUSEL: each slide shows one email (its "view in browser" page),
+           oldest first, with the subject line as the caption.
+           To add an email: copy one <figure class="slides__email">...</figure> block,
+           put it in date order, and change the link (in both places), the date,
+           and the subject line.
            ===================================================================== -->
-      <div class="slides" data-slides>
-        <div class="slides__track" tabindex="0" aria-label="Email updates, use the arrow keys or swipe">
-        <div class="slides__page" role="group" aria-roledescription="slide" aria-label="Page 1 of 5" style="--img: url('images/sse-buzz-1.jpg')"></div>
-        <div class="slides__page" role="group" aria-roledescription="slide" aria-label="Page 2 of 5" style="--img: url('images/sse-buzz-2.jpg')"></div>
-        <div class="slides__page" role="group" aria-roledescription="slide" aria-label="Page 3 of 5" style="--img: url('images/sse-buzz-3.jpg')"></div>
-        <div class="slides__page" role="group" aria-roledescription="slide" aria-label="Page 4 of 5" style="--img: url('images/sse-buzz-4.jpg')"></div>
-        <div class="slides__page" role="group" aria-roledescription="slide" aria-label="Page 5 of 5" style="--img: url('images/sse-buzz-5.jpg')"></div>
+      <div class="slides slides--emails" data-slides>
+        <div class="slides__track" tabindex="0" aria-label="Email updates, oldest first. Use the arrows to move between emails">
+          <!-- EMAILS GO HERE, OLDEST FIRST -->
+          <figure class="slides__email">
+            <iframe class="slides__email-frame" src="https://preview.mailerlite.io/emails/webview/1872342/169374587676526360?signature=e56bc8578dea67be0a1acd555a4d7c20b245c31522a117152b249e6091bbe305" title="Email: SSE&#x27;s Inaugural Meeting-- Tomorrow, Oct. 27th, 9:30am" loading="lazy"></iframe>
+            <figcaption class="post__caption slides__email-caption">
+              <span class="slides__email-subject">SSE&#x27;s Inaugural Meeting-- Tomorrow, Oct. 27th, 9:30am</span>
+              <time class="slides__email-date" datetime="2025-10-26">Oct 26, 2025</time>
+              <a class="slides__email-open" href="https://preview.mailerlite.io/emails/webview/1872342/169374587676526360?signature=e56bc8578dea67be0a1acd555a4d7c20b245c31522a117152b249e6091bbe305" target="_blank" rel="noopener noreferrer">Open email &nearr;</a>
+            </figcaption>
+          </figure>
+          <figure class="slides__email">
+            <iframe class="slides__email-frame" src="https://preview.mailerlite.io/emails/webview/1872342/169459208555595332?signature=c4244609c957bfc9f86456e66a664cc09e40dfae9996d272dc5273d4f9a3896f" title="Email: SSE S1 Ep. 2: the one where they do a recap." loading="lazy"></iframe>
+            <figcaption class="post__caption slides__email-caption">
+              <span class="slides__email-subject">SSE S1 Ep. 2: the one where they do a recap.</span>
+              <time class="slides__email-date" datetime="2025-10-27">Oct 27, 2025</time>
+              <a class="slides__email-open" href="https://preview.mailerlite.io/emails/webview/1872342/169459208555595332?signature=c4244609c957bfc9f86456e66a664cc09e40dfae9996d272dc5273d4f9a3896f" target="_blank" rel="noopener noreferrer">Open email &nearr;</a>
+            </figcaption>
+          </figure>
+          <figure class="slides__email">
+            <iframe class="slides__email-frame" src="https://preview.mailerlite.io/emails/webview/1872342/176964349626156978?signature=873772eb198f0fa064cef2fb0d17901f076bdd4c59f56db960005cadd5a91563" title="Email: Brief announcement, personal opinion, amazing opportunity." loading="lazy"></iframe>
+            <figcaption class="post__caption slides__email-caption">
+              <span class="slides__email-subject">Brief announcement, personal opinion, amazing opportunity.</span>
+              <time class="slides__email-date" datetime="2026-01-18">Jan 18, 2026</time>
+              <a class="slides__email-open" href="https://preview.mailerlite.io/emails/webview/1872342/176964349626156978?signature=873772eb198f0fa064cef2fb0d17901f076bdd4c59f56db960005cadd5a91563" target="_blank" rel="noopener noreferrer">Open email &nearr;</a>
+            </figcaption>
+          </figure>
+          <figure class="slides__email">
+            <iframe class="slides__email-frame" src="https://preview.mailerlite.io/emails/webview/1872342/176966363459355692?signature=6b44995fb1661ef88e27cae99cd0d60029d8e829bb9118f47d4ff1000946da3b" title="Email: Upcoming SSE Meeting: This Wednesday" loading="lazy"></iframe>
+            <figcaption class="post__caption slides__email-caption">
+              <span class="slides__email-subject">Upcoming SSE Meeting: This Wednesday</span>
+              <time class="slides__email-date" datetime="2026-01-18">Jan 18, 2026</time>
+              <a class="slides__email-open" href="https://preview.mailerlite.io/emails/webview/1872342/176966363459355692?signature=6b44995fb1661ef88e27cae99cd0d60029d8e829bb9118f47d4ff1000946da3b" target="_blank" rel="noopener noreferrer">Open email &nearr;</a>
+            </figcaption>
+          </figure>
+          <figure class="slides__email">
+            <iframe class="slides__email-frame" src="https://preview.mailerlite.io/emails/webview/1872342/177874728171603582?signature=9d311fee330dbec35ac352a27b06b40a35af026b0a3edc35f6d15d7740cd8356" title="Email: Networking Seminar: Today!" loading="lazy"></iframe>
+            <figcaption class="post__caption slides__email-caption">
+              <span class="slides__email-subject">Networking Seminar: Today!</span>
+              <time class="slides__email-date" datetime="2026-01-28">Jan 28, 2026</time>
+              <a class="slides__email-open" href="https://preview.mailerlite.io/emails/webview/1872342/177874728171603582?signature=9d311fee330dbec35ac352a27b06b40a35af026b0a3edc35f6d15d7740cd8356" target="_blank" rel="noopener noreferrer">Open email &nearr;</a>
+            </figcaption>
+          </figure>
+          <figure class="slides__email">
+            <iframe class="slides__email-frame" src="https://preview.mailerlite.io/emails/webview/1872342/180502288409822440?signature=525a2ce4b53d8225191066eef0bc5453e713ac8ea05bde96539c8d99902890cb" title="Email: Join us today at 3:00, with the Sustainability Club! 😆" loading="lazy"></iframe>
+            <figcaption class="post__caption slides__email-caption">
+              <span class="slides__email-subject">Join us today at 3:00, with the Sustainability Club! 😆</span>
+              <time class="slides__email-date" datetime="2026-02-26">Feb 26, 2026</time>
+              <a class="slides__email-open" href="https://preview.mailerlite.io/emails/webview/1872342/180502288409822440?signature=525a2ce4b53d8225191066eef0bc5453e713ac8ea05bde96539c8d99902890cb" target="_blank" rel="noopener noreferrer">Open email &nearr;</a>
+            </figcaption>
+          </figure>
         </div>
         <div class="slides__bar">
-          <button class="slides__btn" type="button" data-prev aria-label="Previous page">&larr;</button>
-          <p class="slides__count" aria-live="polite"><span data-current>1</span> / <span data-total>5</span></p>
-          <button class="slides__btn" type="button" data-next aria-label="Next page">&rarr;</button>
+          <button class="slides__btn" type="button" data-prev aria-label="Previous email">&larr;</button>
+          <p class="slides__count" aria-live="polite"><span data-current>1</span> / <span data-total>6</span></p>
+          <button class="slides__btn" type="button" data-next aria-label="Next email">&rarr;</button>
         </div>
-        <!-- Optional: if you also put the PDF in your site folder, remove the comment marks to add a link
-        <p class="slides__pdf"><a href="sse-background-buzz.pdf" target="_blank" rel="noopener noreferrer">Open the PDF</a></p>
-        -->
       </div>
     </section>
 
@@ -192,7 +234,7 @@
         <div class="post__img" role="img" aria-label="Describe photo 9" style="--img: url('images/sse-9.jpg')"></div>
         <figcaption class="post__caption">Post-meeting group pic, with Ameya’s Zoom peeking through the background.</figcaption>
       </figure>
-      <p>My close friend and guest speaker Ameya Naduvaluth walked us through the basics of networking, interviewing professionals, and how to develop your personal brand on LinkedIn. This was a super fun event and our first presentation. Featuring QFC cupcakes and baby carrots to entice members in.  </p>
+      <p>My close friend and guest speaker <a href="https://www.linkedin.com/in/ameya-naduvalath/" target="_blank" rel="noopener noreferrer">Ameya Naduvaluth</a> walked us through the basics of networking, interviewing professionals, and how to develop your personal brand on LinkedIn. This was a super fun event and our first presentation. Featuring QFC cupcakes and baby carrots to entice members in.  </p>
     </section>
 
     <section class="post__section">
@@ -202,7 +244,7 @@
         <div class="post__img" role="img" aria-label="Describe photo 10" style="--img: url('images/sse-10.jpg')"></div>
         <figcaption class="post__caption">Thanks Carson! That was awesome.</figcaption>
       </figure>
-      <p>Club secretary Carson Hannibal called me one day with the amazing idea of researching and communicating the different careers in engineering. I felt so proud that he wanted to build an event like this himself, and told him to take the reins. He ended up putting together a great presentation about the different paths engineers can take during and after college. </p>
+      <p>Club secretary <a href="https://www.linkedin.com/in/carson-hannibal-23a10b1ba/" target="_blank" rel="noopener noreferrer">Carson Hannibal</a> called me one day with the amazing idea of researching and communicating the different careers in engineering. I felt so proud that he wanted to build an event like this himself, and told him to take the reins. He ended up putting together a great presentation about the different paths engineers can take during and after college. </p>
     </section>
 
     <section class="post__section">
@@ -212,7 +254,7 @@
         <div class="post__img" role="img" aria-label="The winner holding up the bag of marshmallows in front of a whiteboard with the bridge building contest rules" style="--img: url('images/sse-11b.jpg'); aspect-ratio: 1155 / 868;"></div>
       </figure>
       <p>Supplies included marshmallows, toothpicks, and coins to test the strength of the bridges we made. Members were given guidelines about bridge length and the amount of materials they could use. They designed their bridge on paper to be ‘approved’ by the ‘chief engineer’ (me) and were then given the supplies to build. Winner got the bag of extra marshmallows and bragging rights! </p>
-      <p>This was also the event that really kicked off PR rep and social media expert Jewel Cazandra Ascotia’s SSE Instagram mastery. See more of her work <a href="https://www.instagram.com/scc.sse" target="_blank" rel="noopener noreferrer">here</a>.  </p>
+      <p>This was also the event that really kicked off PR rep and social media expert <a href="https://www.linkedin.com/in/jewelc/" target="_blank" rel="noopener noreferrer">Jewel Cazandra Ascotia</a>’s SSE Instagram mastery. See more of her work <a href="https://www.instagram.com/scc.sse" target="_blank" rel="noopener noreferrer">here</a>.  </p>
 
       <!-- VIDEOS: two Instagram reels from the SSE account (Instagram's own script sizes them).
            To swap one, change its link in both places (data-instgrm-permalink and the <a>). -->
@@ -269,7 +311,7 @@
         <div class="post__img" role="img" aria-label="Event poster: SSE Presents Civil and Infrastructure Engineering, Tuesday, May 12th, with Romulos P. Ragudos, with his photo and the SSE logo" style="--img: url('images/sse-14.jpg'); aspect-ratio: 1179 / 1163;"></div>
         <figcaption class="post__caption">I got pretty good at making these seminar announcement infographics.</figcaption>
       </figure>
-      <p>Guest speaker Romulos P. Ragudos spoke about his experience as a civil engineer, in both the private and public sectors. As an active member of the American Society of Civil Engineers (ASCE), he loves to give back to students and we were delighted to have him! </p>
+      <p>Guest speaker <a href="https://www.linkedin.com/in/romulos-r/" target="_blank" rel="noopener noreferrer">Romulos P. Ragudos</a> spoke about his experience as a civil engineer, in both the private and public sectors. As an active member of the American Society of Civil Engineers (ASCE), he loves to give back to students and we were delighted to have him! </p>
     </section>
 
     <section class="post__section">

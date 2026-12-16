@@ -1190,6 +1190,27 @@ ul { margin: 0; padding: 0; list-style: none; }
 .slides__btn:hover { background: var(--black); color: var(--white); }
 .slides__pdf { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
 
+/* Email carousel (Background Buzz): one email per slide, scrollable inside its frame, subject line as caption */
+.slides--emails .slides__track { gap: 1rem; background: none; }
+.slides__email {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+.slides__email-frame {
+  display: block;
+  width: 100%;
+  height: clamp(26rem, 70vh, 44rem);    /* email window height: change this to make it taller or shorter */
+  border: 1px solid rgba(0, 0, 0, .15);
+  background: #fff;
+}
+.slides__email-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.slides__email-subject { font-weight: 600; color: var(--ink, inherit); flex: 1 1 auto; }
+.slides__email-date { white-space: nowrap; }
+.slides__email-open { white-space: nowrap; }
+
 /* Photo carousel (Free Headshots): a filmstrip; every photo is the same height and keeps its shape */
 .slides__track { position: relative; }   /* lets the arrows measure where each slide starts */
 .slides--photos { clear: both; }
@@ -1386,12 +1407,35 @@ ul { margin: 0; padding: 0; list-style: none; }
 .site-header--split { color: var(--white); }
 .site-header--split .site-header__brand { color: var(--paper); }
 
-/* Phones and tablets: photo on top (not sticky), letter below */
+/* Phones and tablets: the photo of Lucia is the background and stays put while you scroll.
+   The top of the page shows her head and upper body; the letter card then slides up over the photo. */
 @media (max-width: 800px) {
-  .summa--split { grid-template-columns: minmax(0, 1fr); }
-  .summa--split .summa__media { grid-row: 1; position: relative; height: 75vh; height: 75svh; }
-  .summa--split .summa__mirror { display: none; }
-  .summa--split > .summa__text { grid-column: 1; grid-row: 2; max-width: none; margin: 0; box-shadow: none; }
+  .summa--split { grid-template-columns: minmax(0, 1fr); background: #000a2e; }   /* deep navy while the photo loads */
+
+  /* The background photo (sticky, so it stops at the footer; iPhones ignore background-attachment: fixed) */
+  .summa--split .summa__mirror {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    background-image: url('images/about.jpg');
+    background-size: cover;
+    background-position: 58% 30%;   /* 1st number: left/right, 2nd: up/down. Move these to re-frame the photo */
+    transform: none;                /* not flipped on phones */
+  }
+
+  /* Top of the page: an empty window onto the background photo. Change 62svh to show more or less of the photo
+     before the letter starts (bigger number = letter starts lower, more of the photo shows) */
+  .summa--split .summa__media { grid-row: 1; position: relative; z-index: 1; height: 62vh; height: 62svh; }
+  .summa--split .summa__photo { background-image: none; }   /* the background already shows the photo */
+
+  /* The letter: a floating card on the photo, with the photo showing around its edges */
+  .summa--split > .summa__text {
+    grid-column: 1; grid-row: 2;
+    max-width: none;
+    margin: 0 clamp(.75rem, 4vw, 1.5rem) 2.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+  }
   .site-header--split { color: var(--white); }   /* on phones the whole header sits over the photo */
 }
 
