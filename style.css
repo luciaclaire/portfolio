@@ -7,10 +7,11 @@
 /* ---------- 1. VARIABLES (change colors and spacing here) ---------- */
 :root {
   --black: #2b1400;
-  --white: #fff6f0;
+  --white: #ffffff;
   --paper: #fa8f61;        /* light grey-lavender background */
   --grey: #95e4dc;
   --mint-pastel: #a0cfff;  /* soft pastel mint: the letter card on the About page */
+  --mint-light: #e1fbf0;   /* very light mint: the letter box on the About page */
   --blue: #007872;         /* outline buttons */
   --link-blue: #072e3a;    /* big email link in the footer */
   --clear-white: #f9f9f975;
@@ -1311,7 +1312,7 @@ ul { margin: 0; padding: 0; list-style: none; }
      (over the plain blue at the photo's right edge), making room for the date beside the title */
   margin: clamp(6.5rem, 10vw, 8.5rem) clamp(1.5rem, 4vw, 4rem) clamp(3rem, 6vw, 5rem) calc(-1 * clamp(1rem, 3vw, 3rem));
   padding: clamp(1.75rem, 3.5vw, 3rem);
-  background: var(--white);
+  background: var(--mint-light);   /* very light mint (variable at the top) */
   color: var(--black);
   box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
 }
@@ -1364,3 +1365,37 @@ ul { margin: 0; padding: 0; list-style: none; }
   .summa--split > .summa__text { grid-column: 1; grid-row: 2; max-width: none; margin: 0; box-shadow: none; }
   .site-header--split { color: var(--white); }   /* on phones the whole header sits over the photo */
 }
+
+
+/* ---------- 9n. MORE COMING SOON (placeholder page) ---------- */
+.soon {
+  display: grid;
+  place-items: center;
+  min-height: 85vh;
+  min-height: 85svh;
+  padding: clamp(7rem, 12vw, 9rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--grey);          /* mint, like the home page mailing list */
+  color: var(--link-blue);
+  text-align: center;
+}
+.soon__inner { max-width: 34rem; }
+
+.soon__drawing { display: block; width: min(22rem, 85%); height: auto; margin: 0 auto 1.75rem; }
+
+.soon h1 {
+  margin-bottom: 1.25rem;
+  font-weight: 800;
+  font-stretch: 62%;                /* tall and narrow, like the other section titles */
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: .95;
+  white-space: nowrap;              /* always exactly two lines: "MORE COMING" / "SOON." */
+}
+
+.soon__text { margin: 0 auto 2rem; font-weight: 500; }
+
+.soon__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; }
+.soon .btn--solid { background: var(--link-blue); color: var(--white); }
+.soon .btn--solid:hover { background: var(--blue); }
+.soon .btn--outline { min-width: 0; border-color: var(--link-blue); color: var(--link-blue); }
+.soon .btn--outline:hover { background: var(--link-blue); color: var(--white); }
+

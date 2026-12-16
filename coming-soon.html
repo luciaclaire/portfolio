@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>More Coming Soon | Lucia Martin, Digitalized</title>
+  <meta name="description" content="This page is still being made. Check back soon!">
+  <meta name="robots" content="noindex">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tab icon: the tomato -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header site-header--dark">
+    <a class="site-header__brand" href="index.html">Lucia Martin, Digitalized</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="creative-works.html">Art Things</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+    <!-- ============ MORE COMING SOON ============
+       A placeholder for pages that aren't finished yet. Link to coming-soon.html from any card
+       or button whose page isn't ready. -->
+  <main id="main" class="soon">
+    <div class="soon__inner">
+      <!-- Tomatoes with faces (small one smiling, big one nervous): a copy of the home page drawing -->
+      <img class="soon__drawing" src="images/drawing-worried.png" alt="Two tomatoes: a small smiling one and a big nervous one" width="694" height="321">
+      <h1>More coming<br>soon.</h1>
+      <p class="soon__text">This page is still growing. I&rsquo;m working on it, so check back soon, or join the mailing list and I&rsquo;ll let you know when it&rsquo;s ready ;)</p>
+      <div class="soon__actions">
+        <a class="btn btn--solid soon__back" href="projects.html">&larr; Go back</a>
+        <a class="btn btn--outline" href="index.html#newsletter">Join the mailing list</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- "Go back" returns to whichever page you came from (or Projects if there isn't one) -->
+  <script>
+    document.querySelector('.soon__back').addEventListener('click', function (e) {
+      if (document.referrer && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+  </script>
+
+  <footer class="site-footer">
+    <p class="site-footer__name">Lucia Martin, Digitalized</p>
+<p class="site-footer__copy">&copy; 2026 Lucia Martin</p>
+
+    <div class="site-footer__contact">
+      
+
+      <ul class="social">
+        <li>
+          <a href="https://www.linkedin.com/in/lucia-claire/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.2" cy="4.2" r="2.2"/><rect x="2.2" y="9" width="4" height="12"/><path d="M9.5 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.6 0 4.7 2.3 4.7 5.5V21h-4v-6.1c0-1.5-.1-2.8-1.9-2.8s-2.4 1.3-2.4 2.8V21h-4.2z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/scc.sse" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.2"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
