@@ -642,6 +642,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 .entry:hover::after,
 .entry:focus-within::after { opacity: 1; }
 
+/* Finished projects (class="entry entry--done"): a light mint box with a soft mint glow,
+   so they stand out as clickable. Remove "entry--done" from a card to drop it. */
+.entry--done {
+  --pad: clamp(.9rem, 1.8vw, 1.6rem);   /* a little more room inside the mint box */
+  background: var(--grey);              /* the mint from the home page mailing list */
+  box-shadow: 0 0 0 1px rgba(0, 120, 114, .18), 0 10px 30px rgba(149, 228, 220, .55);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.entry--done:hover,
+.entry--done:focus-within { box-shadow: 0 0 0 1px rgba(0, 120, 114, .35), 0 14px 36px rgba(149, 228, 220, .8); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .entry--done { transition: none; } .entry--done:hover, .entry--done:focus-within { transform: none; } }
+
 /* Makes the "Read More" link cover the whole entry, so clicking anywhere goes to the page */
 .entry__more::after {
   content: "";
