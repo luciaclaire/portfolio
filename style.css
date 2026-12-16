@@ -853,6 +853,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   .site-header nav ul { flex-wrap: wrap; gap: .5rem 1.25rem; }
 
   .hero h1 { max-width: none; }
+  /* Phones: cut the hero photo off where the thighs touch (~86% down the image) */
+  .hero {
+    background-size: 100% 100%, auto 116%, cover;
+    background-position: center, center top, center;
+  }
 
   .about,
   .split,
