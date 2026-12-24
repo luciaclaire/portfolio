@@ -32,51 +32,87 @@
     </nav>
   </header>
 
-  <main id="main" class="detail">
-    <a class="detail__back" href="projects.html">&larr; Back to Projects</a>
+  <main id="main" class="post">
+    <a class="post__back" href="projects.html">&larr; Back to Projects</a>
 
-    <p class="detail__date"></p>
+    <!-- Placeholder: replace with the real date. -->
+    <p class="post__byline">By Lucia Martin &middot; MM.DD.26</p>
     <h1>Sawhorse</h1>
 
-    <!-- ===== 1. WIDE PHOTO ===== -->
-    <figure class="pg-photo">
-      <div class="pg-photo__image pg-photo__image--wide" role="img" aria-label="Describe the photo" style="--img: url('images/sawhorse-1.jpg')"></div>
-      <figcaption class="pg-photo__caption">Caption for the wide photo.</figcaption>
+    <!-- ===== PHOTO 1 (wide photo at the top) ===== -->
+    <figure class="post__wide post__hero">
+      <div class="post__img post__img--wide" role="img" aria-label="Describe photo 1" style="--img: url('images/sawhorse.jpg')"></div>
+      <figcaption class="post__caption">Caption for photo 1.</figcaption>
     </figure>
 
-    <!-- ===== 2. INTRO PARAGRAPH (full width) ===== -->
-    <div class="pg-text">
-      <p>Intro text here.</p>
-    </div>
+    <!-- The light mint panel behind the story (from under the top photo to the end). Remove class="post__body" to drop it. -->
+    <div class="post__body">
 
-    <!-- ===== 3. TWO COLUMNS OF TEXT ===== -->
-    <div class="pg-cols">
-      <div class="pg-text">
-        <p>Left column text.</p>
+    <!-- ===== DPR AND SAWHORSE ===== -->
+    <section class="post__section">
+      <!-- Photo on the right; the opening paragraphs wrap around it -->
+      <figure class="post__figure post__figure--right post__figure--large">
+        <div class="post__img" role="img" aria-label="Describe photo 2" style="--img: url('images/sawhorse-2.jpg')"></div>
+        <figcaption class="post__caption">Caption for photo 2.</figcaption>
+      </figure>
+      <p class="post__lede">During my internship with DPR, I got to be on some pretty cool large-scale commercial work with big teams and high-end finishes. As an intern on those jobs, I did a lot of support work and detail-oriented tasks, especially because the projects I was on were in their finishing stages.</p>
+      <p>Once I had almost a full summer under my belt, I was given a small project of my own to manage from beginning to end. That was with DPR’s nonprofit partner, <strong>Sawhorse Revolution</strong>. Sawhorse is an organization that teaches carpentry skills to high school students, on projects that give back to the community. Think libraries, gathering spaces, or greenhouses. Their main mission is to build confident students by encouraging them to lead while learning. They have also become an amazing resource for students interested in the trades as more schools cut their funding for technical programs.</p>
+    </section>
+
+    <!-- ===== THE DEMO ===== -->
+    <section class="post__section">
+      <!-- Photo on the left -->
+      <figure class="post__figure post__figure--left post__figure--small">
+        <div class="post__img" role="img" aria-label="Describe photo 3" style="--img: url('images/sawhorse-3.jpg')"></div>
+        <figcaption class="post__caption">Caption for photo 3.</figcaption>
+      </figure>
+      <p>The goal of DPR’s assignment was to demo a greenhouse and prep for a new build that Sawhorse would do in the fall. I did project estimation using Takeoff, allocated labor for a superintendent and a carpenter, and even did the demo work alongside them. During that process, I met the people in charge at Sawhorse and became excited about the idea of seeing the greenhouse build all the way through.</p>
+      <p>Once my work with Sawhorse through DPR was over, I reached out to Seth Siempre, the lead of the greenhouse build.</p>
+      <blockquote class="post__pullquote">“Hey Seth, I don’t have any carpentry experience, but is there any way I can help out?”</blockquote>
+    </section>
+
+    <!-- ===== SUNDAYS ON SITE ===== -->
+    <section class="post__section">
+      <p>Turns out, there was! I ended up coming to the site every Sunday from 9 to 4 for three months. I became friends with the other volunteers. They were all seasoned carpenters, which was intimidating for me at first. “How could I ever make an impact like they do?” I thought to myself.</p>
+
+      <!-- ROW OF THREE PHOTOS, each with its own caption -->
+      <div class="post__trio">
+        <figure>
+          <div class="post__img" role="img" aria-label="Describe photo 4" style="--img: url('images/sawhorse-4.jpg')"></div>
+          <figcaption class="post__caption">Caption for photo 4.</figcaption>
+        </figure>
+        <figure>
+          <div class="post__img" role="img" aria-label="Describe photo 5" style="--img: url('images/sawhorse-5.jpg')"></div>
+          <figcaption class="post__caption">Caption for photo 5.</figcaption>
+        </figure>
+        <figure>
+          <div class="post__img" role="img" aria-label="Describe photo 6" style="--img: url('images/sawhorse-6.jpg')"></div>
+          <figcaption class="post__caption">Caption for photo 6.</figcaption>
+        </figure>
       </div>
-      <div class="pg-text">
-        <p>Right column text.</p>
-      </div>
+
+      <!-- Photo on the right -->
+      <figure class="post__figure post__figure--right post__figure--small">
+        <div class="post__img" role="img" aria-label="Describe photo 7" style="--img: url('images/sawhorse-7.jpg')"></div>
+        <figcaption class="post__caption">Caption for photo 7.</figcaption>
+      </figure>
+      <p>They took on the main roles of setting the plan for the day, then explaining how each tool works and how to make sure everyone stays safe while using them. It was then my job to absorb the info quickly and chaperone the students, answering any questions they might have.</p>
+    </section>
+
+    <!-- ===== THE END ===== -->
+    <section class="post__section">
+      <p>By the end of our three months together, I felt more confident in my leadership strengths, and a lot more confident in my skills involving all things wood. I really admire everyone I got the opportunity to work with, and we keep in touch. For example, in December, I attended the DPR / Sawhorse auction, ‘Barn-raiser’. <a href="https://lnkd.in/p/gfaUckrT" target="_blank" rel="noopener noreferrer">Check out my short LinkedIn post about it here.</a></p>
+
+      <!-- Wide photo across the full width of the text -->
+      <figure class="post__figure post__figure--full">
+        <div class="post__img" role="img" aria-label="Describe photo 8" style="--img: url('images/sawhorse-8.jpg'); aspect-ratio: 21 / 9;"></div>
+        <figcaption class="post__caption">Caption for photo 8.</figcaption>
+      </figure>
+    </section>
+
     </div>
 
-    <!-- ===== 4. ROW OF THREE PHOTOS ===== -->
-    <div class="pg-row">
-      <figure class="pg-photo">
-        <div class="pg-photo__image" role="img" aria-label="Describe photo 2" style="--img: url('images/sawhorse-2.jpg')"></div>
-        <figcaption class="pg-photo__caption">Caption for photo 2.</figcaption>
-      </figure>
-      <figure class="pg-photo">
-        <div class="pg-photo__image" role="img" aria-label="Describe photo 3" style="--img: url('images/sawhorse-3.jpg')"></div>
-        <figcaption class="pg-photo__caption">Caption for photo 3.</figcaption>
-      </figure>
-      <figure class="pg-photo">
-        <div class="pg-photo__image" role="img" aria-label="Describe photo 4" style="--img: url('images/sawhorse-4.jpg')"></div>
-        <figcaption class="pg-photo__caption">Caption for photo 4.</figcaption>
-      </figure>
-    </div>
-
-
-     <!-- Previous / Next links -->
+    <!-- Previous / Next links -->
     <nav class="detail__pager" aria-label="More in Projects">
       <a class="detail__pager-link detail__pager-link--prev" href="tremolo.html">
         <span class="detail__pager-label">&larr;</span>
