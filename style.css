@@ -1637,6 +1637,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   outline-offset: -10px;              /* pulls the line inside the panel edge: more negative = further in */
 }
 .post__body > .post__section:last-child { margin-bottom: 0; }
+/* Photo gallery at the end of a story: framed with the same dashed teal line */
+.post__gallery {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  outline: 2px dashed var(--blue);
+  outline-offset: -2px;
+}
 /* The same mint behind the top photo and its caption */
 .post > .post__hero {
   background: var(--mint-light);
